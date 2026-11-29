@@ -1,945 +1,520 @@
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luxe Launcher — стеклянный лаунчер для Minecraft</title>
-<meta name="description" content="Luxe Launcher — красивый и быстрый лаунчер для Minecraft: версии, Fabric, Forge, OptiFine, моды, скины, плащи, друзья и серверы в одном окне. Скачать бесплатно.">
-<meta name="theme-color" content="#07050f">
-<meta property="og:title" content="Luxe Launcher — стеклянный лаунчер для Minecraft">
-<meta property="og:description" content="Версии, моды, скины, друзья и серверы в одном красивом окне. Скачать бесплатно.">
-<meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%236d28d9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M22 14v30h22v-7H30V14z' fill='white'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luxe Launcher — Minecraft, который запускается красиво</title>
+<meta name="description" content="Luxe Launcher — красивый лаунчер Minecraft для Windows: версии, моды, скины, сервера и друзья в одном окне.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238b5cf6'/%3E%3Cpath d='M11 7h4v14h7v4H11z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
-
 <style>
-:root{
-  --bg:#07050f; --bg2:#0d0919;
-  --card:rgba(255,255,255,.04); --border:rgba(255,255,255,.09);
-  --text:#f4f0ff; --muted:#b0a7c8;
-  --violet:#8b5cf6; --violet2:#6d28d9; --lilac:#c4b5fd;
-  --teal:#2ee6b6; --pink:#ec4899; --gold:#ffd27a;
-  --grad:linear-gradient(135deg,#a78bfa 0%,#8b5cf6 45%,#6d28d9 100%);
-  --grad-text:linear-gradient(120deg,#c4b5fd 0%,#8b5cf6 40%,#2ee6b6 100%);
-  --radius:24px; --ease:cubic-bezier(.22,1,.36,1);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+:root{--bg:#07050f;--v:#8b5cf6;--v2:#6d28d9;--li:#c4b5fd;--t:#2ee6b6;--p:#ec4899;--g:#ffd27a;--tx:#f4f1ff;--mu:#a59fc4;--card:rgba(255,255,255,.04);--bd:rgba(255,255,255,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'Manrope',system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit}
-::selection{background:var(--violet);color:#fff}
-:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:8px}
-::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:#2a1f45;border-radius:10px}
-.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.container{width:min(1180px,92%);margin-inline:auto}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+h1,h2,h3{font-family:'Unbounded','Manrope',sans-serif;line-height:1.15}
+.wrap{max-width:1180px;margin:auto;padding:0 22px}
+#bg{position:fixed;inset:0;z-index:-3}
+.blob{position:fixed;border-radius:50%;filter:blur(110px);opacity:.33;z-index:-2;pointer-events:none}
+.b1{width:520px;height:520px;background:#6d28d9;top:-140px;left:-140px;animation:float 18s ease-in-out infinite}
+.b2{width:460px;height:460px;background:#0d9488;right:-160px;top:35%;animation:float 22s ease-in-out infinite reverse}
+.b3{width:420px;height:420px;background:#be185d;left:20%;bottom:-200px;animation:float 26s ease-in-out infinite}
+@keyframes float{50%{transform:translate(50px,40px) scale(1.1)}}
+#glow{position:fixed;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.2),transparent 65%);pointer-events:none;z-index:-1;transform:translate(-50%,-50%);left:50%;top:30%}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--v),var(--t));z-index:100}
 
-/* ===== фон ===== */
-#bg-canvas{position:fixed;inset:0;z-index:-3;pointer-events:none}
-.blobs{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
-.blob{position:absolute;border-radius:50%;filter:blur(120px);animation:float 24s ease-in-out infinite}
-.b1{width:560px;height:560px;background:#6d28d9;top:-160px;left:-140px;opacity:.5}
-.b2{width:480px;height:480px;background:#ec4899;top:35%;right:-160px;opacity:.22;animation-delay:-8s}
-.b3{width:460px;height:460px;background:#2ee6b6;bottom:-160px;left:20%;opacity:.14;animation-delay:-15s}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-40px) scale(1.1)}66%{transform:translate(-40px,50px) scale(.95)}}
-.glow{position:fixed;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.18),transparent 65%);transform:translate(-50%,-50%);pointer-events:none;z-index:-1}
-#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad-text);z-index:200}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+header.sc{background:rgba(7,5,15,.72);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Unbounded';font-weight:700;font-size:15px}
+.logo i{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--v),var(--v2));display:grid;place-items:center;font-style:normal;box-shadow:0 6px 20px rgba(139,92,246,.5)}
+nav.top{display:flex;gap:28px;font-size:14px;font-weight:600;color:var(--mu)}
+nav.top a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:14px;font-weight:800;font-size:15px;transition:transform .25s,box-shadow .25s}
+.btn.pr{background:linear-gradient(135deg,var(--v),var(--v2));box-shadow:0 10px 34px -6px rgba(139,92,246,.7)}
+.btn.pr:hover{box-shadow:0 14px 44px -4px rgba(139,92,246,.95);transform:translateY(-2px)}
+.btn.gh{background:var(--card);border:1px solid var(--bd)}
+.btn.gh:hover{background:rgba(255,255,255,.09)}
+.btn.sm{padding:9px 18px;font-size:13px;border-radius:11px}
+.burger{display:none;width:42px;height:42px;border-radius:12px;background:var(--card);border:1px solid var(--bd);font-size:20px}
 
-/* ===== шапка ===== */
-header{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 0;transition:.4s var(--ease)}
-header.scrolled{padding:10px 0;background:rgba(7,5,15,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
-nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{display:flex;align-items:center;gap:12px;font-family:'Unbounded',sans-serif;font-weight:700;font-size:1.02rem}
-.logo-mark{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;font-weight:800;box-shadow:0 6px 24px rgba(139,92,246,.55);transition:transform .5s var(--ease)}
-.logo:hover .logo-mark{transform:rotate(-12deg) scale(1.08)}
-.nav-links{display:flex;gap:30px;list-style:none}
-.nav-links a{color:var(--muted);font-weight:600;font-size:.94rem;position:relative;transition:color .3s}
-.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--grad-text);transition:width .4s var(--ease);border-radius:2px}
-.nav-links a:hover{color:#fff}.nav-links a:hover::after{width:100%}
-.burger{display:none;width:42px;height:42px;border-radius:12px;background:var(--card);border:1px solid var(--border);cursor:pointer;place-items:center;font-size:20px}
-.mobile-menu{position:fixed;inset:0;z-index:90;background:rgba(7,5,15,.96);backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;font-family:'Unbounded',sans-serif;font-size:1.4rem;opacity:0;pointer-events:none;transition:opacity .4s}
-.menu-open .mobile-menu{opacity:1;pointer-events:auto}
+/* hero */
+.hero{padding:140px 0 60px;text-align:center}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:7px 16px;border-radius:99px;background:rgba(139,92,246,.14);border:1px solid rgba(139,92,246,.35);font-size:13px;font-weight:700;color:var(--li)}
+.badge b{width:8px;height:8px;border-radius:50%;background:var(--t);box-shadow:0 0 12px var(--t);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.hero h1{font-size:clamp(34px,6vw,68px);font-weight:800;margin:22px auto 18px;max-width:900px;letter-spacing:-.02em}
+.grad{background:linear-gradient(100deg,#c4b5fd,#8b5cf6 40%,#2ee6b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--mu);font-size:clamp(16px,2vw,19px);max-width:640px;margin:0 auto 32px}
+.acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.note{margin-top:16px;font-size:13px;color:var(--mu)}
 
-/* ===== кнопки ===== */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 30px;border-radius:16px;font-weight:700;font-size:1rem;border:none;cursor:pointer;overflow:hidden;font-family:inherit;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s}
-.btn .i{font-size:20px;transition:transform .4s var(--ease)}
-.btn:hover .i{transform:translateY(2px)}
-.btn-primary{background:var(--grad);color:#fff;box-shadow:0 12px 40px -8px rgba(139,92,246,.75)}
-.btn-primary::before{content:"";position:absolute;top:0;left:-120%;width:80%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .8s var(--ease)}
-.btn-primary:hover::before{left:140%}
-.btn-primary:hover{box-shadow:0 18px 55px -8px rgba(139,92,246,.95)}
-.btn-primary:active{transform:scale(.97)!important}
-.btn-ghost{background:var(--card);border:1px solid var(--border);backdrop-filter:blur(10px)}
-.btn-ghost:hover{background:rgba(255,255,255,.09);transform:translateY(-4px)}
-.btn-sm{padding:10px 22px;font-size:.9rem;border-radius:12px}
-.btn-lg{padding:19px 44px;font-size:1.12rem;border-radius:18px}
+/* mockup */
+.stage{perspective:1400px;margin-top:64px}
+.app{max-width:1020px;margin:auto;border-radius:20px;background:linear-gradient(180deg,#15102b,#0b0818);border:1px solid var(--bd);box-shadow:0 40px 120px -20px rgba(109,40,217,.55);overflow:hidden;text-align:left;will-change:transform;transition:transform .15s ease-out}
+.wb{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.02)}
+.wb i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.wb i:nth-child(2){background:#febc2e}.wb i:nth-child(3){background:#28c840}
+.wb span{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--mu)}
+.ab{display:grid;grid-template-columns:190px 1fr}
+.side{padding:14px;border-right:1px solid var(--bd);background:rgba(0,0,0,.2)}
+.su{display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px;background:var(--card);margin-bottom:12px}
+.su svg{width:36px;height:38px;flex:none}
+.su b{display:block;font-size:13px}.su small{color:var(--mu);font-size:11px}
+.side a{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:600;color:var(--mu);cursor:pointer;transition:.2s}
+.side a:hover{background:rgba(255,255,255,.05);color:#fff}
+.side a.on{background:linear-gradient(90deg,rgba(139,92,246,.4),rgba(139,92,246,.06));color:#fff}
+.main{padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.search{padding:11px 16px;border-radius:12px;background:var(--card);border:1px solid var(--bd);color:var(--mu);font-size:13px}
+.banner{position:relative;border-radius:16px;padding:24px;min-height:205px;background:linear-gradient(120deg,#3b1d8a,#6d28d9 55%,#0f766e);overflow:hidden}
+.banner:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 30%,rgba(255,255,255,.2),transparent 45%),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 28px)}
+.bt{position:relative;z-index:1;max-width:62%}
+.bt h3{font-size:clamp(16px,2.2vw,22px);margin-bottom:8px}
+.bt p{font-size:13px;color:#e6defc;margin-bottom:16px}
+.ba{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.play{padding:11px 26px;border-radius:12px;background:#fff;color:#2a1260;font-weight:800;font-size:14px;transition:.2s}
+.play:hover{transform:scale(1.05)}
+.vsel{padding:11px 16px;border-radius:12px;background:rgba(0,0,0,.28);font-size:13px;font-weight:700}
+.prog{display:none;margin-top:14px;position:relative;height:24px;border-radius:99px;background:rgba(0,0,0,.35);overflow:hidden;max-width:330px}
+.prog.on{display:block}
+.prog i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--t),#8b5cf6)}
+.prog span{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:800}
+.char{position:absolute;right:7%;bottom:6px;height:185px;z-index:1;transition:.2s}
+.char svg{height:100%;width:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4))}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid var(--bd);font-size:12px;font-weight:700;color:var(--mu);transition:.2s}
+.chip:hover{color:#fff}.chip.on{background:rgba(139,92,246,.25);border-color:var(--v);color:#fff}
+.cols{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+.vers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.vc{padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--bd);text-align:left;transition:.25s}
+.vc:hover{transform:translateY(-3px);background:rgba(255,255,255,.07)}
+.vc.on{border-color:var(--t);box-shadow:0 0 0 1px var(--t),0 12px 30px -10px rgba(46,230,182,.5)}
+.vc b{display:block;font-family:'Unbounded';font-size:18px}
+.vc small{color:var(--mu);font-size:11px;font-weight:600}
+.vc em{display:inline-block;margin-top:8px;padding:2px 9px;border-radius:99px;font-style:normal;font-size:10px;font-weight:800;background:rgba(46,230,182,.15);color:var(--t)}
+.mods{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mini{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:99px;background:var(--card);border:1px solid var(--bd);font-size:12px;font-weight:700}
+.ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;font-style:normal;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;flex:none}
+.lab{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--mu);text-transform:uppercase;margin:0 0 8px}
+.rp{display:flex;flex-direction:column;gap:10px}
+.box{padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--bd);font-size:12px}
+.box b{display:block;font-size:13px;margin-bottom:2px}.box small{color:var(--mu)}
+.nw{padding:10px 0;border-top:1px solid var(--bd)}.nw:first-of-type{border:0;padding-top:0}
+.nw b{font-size:12px}.nw small{display:block;color:var(--mu);font-size:11px}
 
-/* ===== hero ===== */
-.hero{padding:150px 0 40px;text-align:center}
-.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:50px;background:var(--card);border:1px solid var(--border);font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:28px;backdrop-filter:blur(10px)}
-.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(46,230,182,.7);animation:pulse 2s infinite}
-.badge b{padding:3px 12px;border-radius:30px;background:rgba(139,92,246,.25);color:var(--lilac);font-weight:700}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(46,230,182,0)}100%{box-shadow:0 0 0 0 rgba(46,230,182,0)}}
-h1{font-family:'Unbounded',sans-serif;font-weight:800;font-size:clamp(2.3rem,6vw,4.9rem);line-height:1.07;letter-spacing:-.025em;margin-bottom:24px}
-.grad-text{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 200%;animation:shine 7s ease-in-out infinite}
-@keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.lead{font-size:1.18rem;color:var(--muted);max-width:640px;margin:0 auto 38px}
-.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
-.hero-meta{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:.88rem;font-weight:600;margin-bottom:60px}
-.hero-meta span{display:flex;align-items:center;gap:7px}.hero-meta .i{color:var(--teal)}
+/* sections */
+section{padding:90px 0;position:relative}
+.sh{text-align:center;max-width:680px;margin:0 auto 52px}
+.sh .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--t);margin-bottom:12px}
+.sh h2{font-size:clamp(26px,4vw,42px);font-weight:800;margin-bottom:14px}
+.sh p{color:var(--mu);font-size:17px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
 
-/* ===== макет лаунчера ===== */
-.stage{perspective:1600px;position:relative}
-.stage::before{content:"";position:absolute;left:8%;right:8%;top:10%;bottom:-6%;background:radial-gradient(ellipse at center,rgba(139,92,246,.55),transparent 65%);filter:blur(60px);z-index:-1}
-.app{display:grid;grid-template-columns:200px 1fr 250px;border-radius:22px;border:1px solid rgba(255,255,255,.12);background:#080614;overflow:hidden;text-align:left;font-size:13px;box-shadow:0 50px 120px -30px rgba(109,40,217,.8);transform-origin:center top;will-change:transform}
-.a-side{padding:14px;background:linear-gradient(180deg,#150b2c,#0a0716);border-right:1px solid var(--border);display:flex;flex-direction:column;gap:10px}
-.a-brand{display:flex;align-items:center;gap:10px;padding:2px 2px 6px}
-.a-logo{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;font-weight:800}
-.a-brand b{display:block;font-size:.95rem;line-height:1.1}
-.a-brand small,.a-user small{font-size:.65rem;color:var(--muted);font-weight:700;letter-spacing:.08em}
-.a-user{display:flex;align-items:center;gap:10px;padding:9px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--border)}
-.a-ava{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#8a7a62,#4b3a2a);flex:none}
-.a-user b{display:block;font-size:.8rem;line-height:1.2}
-.a-user small{display:flex;align-items:center;gap:5px;color:var(--teal);letter-spacing:0;font-size:.7rem}
-.a-user small i{width:6px;height:6px;border-radius:50%;background:var(--teal)}
-.a-nav{display:flex;flex-direction:column;gap:4px}
-.a-nav div{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:12px;color:#c0b8d8;font-weight:600;font-size:.82rem;cursor:pointer;transition:.25s}
-.a-nav div .i{font-size:16px}
-.a-nav div:hover{background:rgba(255,255,255,.06);color:#fff;transform:translateX(3px)}
-.a-nav div.on{background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;box-shadow:0 8px 22px rgba(109,40,217,.5)}
-.a-prem{margin-top:auto;padding:12px;border-radius:14px;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(236,72,153,.12));border:1px solid rgba(196,181,253,.25)}
-.a-prem b{display:flex;align-items:center;gap:6px;color:var(--gold);font-size:.82rem}
-.a-prem small{display:block;color:var(--muted);font-size:.7rem;margin:2px 0 8px}
-.a-prem span{display:block;text-align:center;padding:7px;border-radius:9px;background:rgba(255,255,255,.08);font-weight:700;font-size:.75rem}
-.a-main{padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.a-top{display:flex;gap:10px}
-.a-search{flex:1;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted);font-size:.78rem}
-.a-search .i{color:var(--teal);margin-left:auto;font-size:14px}
-.a-icbtn{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);display:grid;place-items:center;color:var(--muted);position:relative}
-.a-icbtn em{position:absolute;top:-4px;right:-4px;width:15px;height:15px;border-radius:50%;background:#ef4444;color:#fff;font-size:.6rem;font-style:normal;display:grid;place-items:center;font-weight:800}
-.a-banner{position:relative;border-radius:18px;overflow:hidden;min-height:218px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,#2a1450 0%,#7a3aa8 40%,#e0668a 72%,#f6a15e 100%)}
-.a-banner::before{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:#1a0b33;clip-path:polygon(0 70%,6% 40%,10% 62%,16% 30%,19% 12%,22% 30%,28% 55%,34% 38%,42% 66%,52% 48%,60% 70%,68% 44%,75% 64%,100% 34%,100% 100%,0 100%);opacity:.9}
-.a-banner::after{content:"";position:absolute;left:50%;top:-30%;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,220,160,.5),transparent 60%);transform:translateX(-50%)}
-.a-banner>*{position:relative;z-index:2}
-.a-banner h3{font-family:'Unbounded',sans-serif;font-size:1.25rem;line-height:1.2;max-width:230px;margin-bottom:6px}
-.a-banner h3 span{color:#b794ff}
-.a-banner p{color:#e6dcf7;font-size:.76rem;margin-bottom:12px;max-width:230px}
-.a-play-row{display:flex;gap:10px;align-items:center}
-.a-play{display:flex;align-items:center;gap:8px;padding:11px 26px;border-radius:12px;border:none;cursor:pointer;background:var(--grad);font-weight:800;font-size:.85rem;color:#fff;box-shadow:0 8px 24px rgba(109,40,217,.65);transition:transform .3s var(--ease),filter .3s}
-.a-play:hover{transform:translateY(-2px);filter:brightness(1.12)}
-.a-play[disabled]{cursor:progress;filter:saturate(.7)}
-.a-sel{display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:12px;background:rgba(10,6,22,.7);backdrop-filter:blur(8px);border:1px solid var(--border);font-size:.78rem}
-.a-sel small{display:block;font-size:.6rem;color:var(--muted);line-height:1.1}
-.a-sel b{display:block;line-height:1.2}
-.a-sel .cube{width:24px;height:24px;border-radius:7px;background:#4d8a2f;display:grid;place-items:center;font-size:13px}
-.a-prog{position:absolute;left:22px;right:22px;top:20px;z-index:3;padding:11px 14px;border-radius:14px;background:rgba(10,6,22,.78);backdrop-filter:blur(10px);border:1px solid rgba(196,181,253,.25);opacity:0;transform:translateY(-10px);pointer-events:none;transition:.4s var(--ease)}
-.a-prog.show{opacity:1;transform:none}
-.a-prog div:first-child{display:flex;justify-content:space-between;font-size:.74rem;font-weight:700;margin-bottom:8px}
-.a-prog span{color:var(--teal)}
-.a-prog .tr{height:6px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
-.a-prog .tr i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#8b5cf6,#2ee6b6)}
+.mq{overflow:hidden;border-block:1px solid var(--bd);padding:16px 0;background:rgba(255,255,255,.02);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq div{display:flex;gap:44px;width:max-content;animation:mq 32s linear infinite;font-family:'Unbounded';font-size:14px;font-weight:700;color:var(--mu);white-space:nowrap}
+.mq span:nth-child(odd){color:var(--li)}
+@keyframes mq{to{transform:translateX(-50%)}}
 
-/* персонаж */
-.char{position:absolute!important;right:6%;bottom:0;z-index:2;width:88px;cursor:pointer;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));animation:bob2 5s ease-in-out infinite}
-.char svg{display:block;width:100%;height:auto;overflow:visible}
-.char .eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
-.char .armR{transform-box:fill-box;transform-origin:50% 0;transition:transform .5s var(--ease)}
-.char:hover .armR{animation:wave .7s ease-in-out infinite}
-@keyframes bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-@keyframes wave{0%,100%{transform:rotate(-125deg)}50%{transform:rotate(-155deg)}}
-
-.a-chips{display:flex;gap:7px;flex-wrap:wrap}
-.chip{padding:6px 13px;border-radius:30px;background:rgba(255,255,255,.04);border:1px solid var(--border);font-size:.74rem;font-weight:700;color:var(--muted);cursor:pointer;transition:.25s}
-.chip:hover{color:#fff}.chip.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(109,40,217,.5)}
-.a-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.vc{border-radius:14px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid var(--border);transition:transform .35s var(--ease),border-color .3s}
-.vc:hover{transform:translateY(-5px);border-color:rgba(196,181,253,.4)}
-.vc.sel{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 10px 30px -10px rgba(46,230,182,.5)}
-.vc-img{position:relative;height:74px;background:linear-gradient(180deg,var(--a),var(--b))}
-.vc-img::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:var(--m);clip-path:polygon(0 80%,12% 45%,22% 70%,36% 25%,48% 62%,60% 40%,74% 72%,88% 35%,100% 60%,100% 100%,0 100%)}
-.vc-img em{position:absolute;top:7px;left:7px;z-index:2;font-style:normal;font-size:.6rem;font-weight:800;padding:2px 8px;border-radius:6px;background:rgba(10,6,22,.75)}
-.vc-body{padding:9px 10px 10px}
-.vc-body b{display:block;font-size:.95rem;line-height:1.2}
-.vc-body small{display:flex;align-items:center;gap:4px;font-size:.65rem;color:var(--teal);margin-bottom:7px}
-.vc-body small.d{color:var(--muted)}
-.vc-btn{width:100%;padding:7px;border-radius:9px;border:none;cursor:pointer;background:var(--grad);font-weight:700;font-size:.72rem;display:flex;align-items:center;justify-content:center;gap:5px}
-.vc-btn.alt{background:rgba(255,255,255,.07);border:1px solid var(--border)}
-.a-right{padding:14px 14px 14px 0;display:flex;flex-direction:column;gap:10px;min-width:0}
-.a-box{padding:12px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--border)}
-.a-box h4{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;margin-bottom:10px}
-.a-box h4 span{font-size:.68rem;color:var(--teal);font-weight:700}
-.news{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--border)}
-.news:first-of-type{border-top:0;padding-top:0}
-.news i{flex:none;width:44px;height:44px;border-radius:10px;background:linear-gradient(180deg,var(--a),var(--b))}
-.news b{display:block;font-size:.72rem;line-height:1.25}
-.news small{font-size:.62rem;color:var(--muted)}
-.quick{display:flex;align-items:center;gap:9px;padding:8px;border-radius:11px;background:rgba(255,255,255,.04);margin-bottom:6px;font-size:.74rem;font-weight:700}
-.quick .i{font-size:15px;color:var(--lilac)}
-.quick small{display:block;color:var(--muted);font-weight:500;font-size:.64rem}
-.hint{margin-top:18px;color:var(--muted);font-size:.85rem;display:flex;justify-content:center;gap:8px;align-items:center}
-.hint .i{color:var(--teal)}
-
-/* ===== marquee ===== */
-.marquee{margin-top:70px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.track{display:flex;gap:14px;width:max-content;animation:scroll 38s linear infinite}
-.marquee:hover .track{animation-play-state:paused}
-.track span{display:flex;align-items:center;gap:9px;padding:11px 22px;border-radius:50px;background:var(--card);border:1px solid var(--border);font-weight:700;color:var(--muted);white-space:nowrap}
-.track .i{color:var(--teal)}
-@keyframes scroll{to{transform:translateX(-50%)}}
-
-/* ===== секции ===== */
-section{padding:110px 0;position:relative}
-.sec-head{text-align:center;max-width:680px;margin:0 auto 62px}
-.eyebrow{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:14px}
-h2{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(1.8rem,3.8vw,2.9rem);line-height:1.15;margin-bottom:16px;letter-spacing:-.015em}
-.sec-head p{color:var(--muted);font-size:1.06rem}
-
-/* bento */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
-.bc{position:relative;padding:32px 30px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);overflow:hidden;transition:transform .5s var(--ease),border-color .4s,background .4s}
-.bc::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(139,92,246,.22),transparent 45%);opacity:0;transition:opacity .4s}
-.bc:hover{transform:translateY(-7px);border-color:rgba(196,181,253,.35);background:rgba(255,255,255,.055)}
-.bc:hover::before{opacity:1}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.bc{padding:28px;border-radius:24px;background:var(--card);border:1px solid var(--bd);transition:.35s;position:relative;overflow:hidden}
+.bc:before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(139,92,246,.2),transparent 60%);opacity:0;transition:.3s}
+.bc:hover{transform:translateY(-5px);border-color:rgba(139,92,246,.4)}.bc:hover:before{opacity:1}
 .bc>*{position:relative}
+.bc .em{font-size:30px;margin-bottom:14px;display:block}
+.bc h3{font-size:18px;margin-bottom:8px}
+.bc p{color:var(--mu);font-size:14px}
 .s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}
-.f-ic{width:54px;height:54px;border-radius:16px;margin-bottom:20px;background:linear-gradient(135deg,rgba(139,92,246,.28),rgba(46,230,182,.14));border:1px solid rgba(196,181,253,.28);display:grid;place-items:center;font-size:25px;color:var(--lilac);transition:transform .5s var(--ease)}
-.bc:hover .f-ic{transform:scale(1.1) rotate(-6deg)}
-.bc h3{font-size:1.2rem;margin-bottom:8px}
-.bc p{color:var(--muted);font-size:.96rem}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.tags span{padding:6px 14px;border-radius:30px;background:rgba(139,92,246,.15);border:1px solid rgba(196,181,253,.2);font-size:.8rem;font-weight:700;color:var(--lilac)}
-.mini-search{margin-top:20px;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid var(--border);color:var(--muted);font-size:.9rem}
-.mini-search .i{color:var(--teal)}
-.mini-search kbd{margin-left:auto;font-family:inherit;font-size:.72rem;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.08)}
-.bar-demo{margin-top:20px;height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
-.bar-demo i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#8b5cf6,#2ee6b6);animation:fill 4s var(--ease) infinite}
-@keyframes fill{0%{width:0}70%,100%{width:100%}}
 
-/* showcase */
-.show{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start}
-.tabs{display:flex;flex-direction:column;gap:10px}
-.tab{text-align:left;padding:20px 22px;border-radius:20px;background:var(--card);border:1px solid var(--border);cursor:pointer;transition:.4s var(--ease)}
-.tab h3{display:flex;align-items:center;gap:12px;font-size:1.05rem;margin-bottom:0}
-.tab h3 .i{font-size:20px;color:var(--lilac)}
-.tab p{color:var(--muted);font-size:.9rem;max-height:0;overflow:hidden;opacity:0;transition:max-height .5s var(--ease),opacity .4s,margin .4s}
-.tab:hover{border-color:rgba(196,181,253,.3)}
-.tab.on{background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(46,230,182,.06));border-color:rgba(196,181,253,.4)}
-.tab.on p{max-height:100px;opacity:1;margin-top:8px}
-.win{border-radius:22px;background:linear-gradient(160deg,#120a26,#080614);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 90px -30px rgba(109,40,217,.7);overflow:hidden;min-height:430px}
-.win-bar{display:flex;gap:8px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.02)}
-.win-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.win-bar i:nth-child(2){background:#febc2e}.win-bar i:nth-child(3){background:#28c840}
-.win-bar span{margin-left:auto;font-size:.72rem;color:var(--muted);font-weight:800;letter-spacing:.1em}
-.panel{display:none;padding:22px;animation:pin .6s var(--ease)}
-.panel.on{display:block}
-@keyframes pin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.row{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--border);margin-bottom:10px;transition:.3s}
-.row:hover{background:rgba(255,255,255,.07);transform:translateX(4px)}
-.row .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none;background:linear-gradient(135deg,var(--c1),var(--c2))}
-.row b{display:block;font-size:.95rem;line-height:1.3}
-.row small{color:var(--muted);font-size:.8rem}
-.row .grow{flex:1;min-width:0}
-.rbtn{padding:8px 18px;border-radius:11px;border:none;cursor:pointer;background:var(--grad);font-weight:700;font-size:.82rem;transition:.3s;white-space:nowrap}
-.rbtn:hover{filter:brightness(1.15)}
-.rbtn.done{background:rgba(46,230,182,.15);color:var(--teal);cursor:default}
-.skins{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.skin{padding:16px 10px 14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--border);text-align:center;cursor:pointer;transition:.35s var(--ease)}
-.skin:hover{transform:translateY(-6px)}
-.skin.on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 14px 34px -12px rgba(46,230,182,.5)}
-.pix{position:relative;width:58px;height:110px;margin:0 auto 12px}
-.pix .h{position:absolute;left:9px;top:0;width:40px;height:40px;background:var(--sk);border-radius:3px}
-.pix .h::before,.pix .h::after{content:"";position:absolute;top:17px;width:7px;height:5px;background:#171021}
-.pix .h::before{left:7px}.pix .h::after{right:7px}
-.pix .b{position:absolute;left:5px;top:42px;width:48px;height:64px;background:var(--cl);border-radius:3px}
-.pix .c{position:absolute;left:0;top:42px;width:58px;height:66px;background:var(--cp);border-radius:3px;z-index:-1;opacity:.85;transform:translateY(3px)}
-.skin b{display:block;font-size:.85rem}.skin small{color:var(--muted);font-size:.72rem}
-.srv-bar{width:100%;height:5px;border-radius:5px;background:rgba(255,255,255,.08);margin-top:7px;overflow:hidden}
-.srv-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#8b5cf6,#2ee6b6)}
-.ping{font-weight:800;font-size:.8rem;color:var(--teal)}
-.stat-dot{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);flex:none}
-.stat-dot.off{background:#6b6480;box-shadow:none}
-.ex{margin-top:6px;text-align:center;color:var(--muted);font-size:.74rem}
+.demo{max-width:900px;margin:auto;border-radius:22px;background:linear-gradient(180deg,#15102b,#0b0818);border:1px solid var(--bd);box-shadow:0 30px 90px -20px rgba(109,40,217,.45);overflow:hidden}
+.tabs{display:flex;gap:6px;padding:14px 16px 0;flex-wrap:wrap}
+.tab{padding:9px 18px;border-radius:11px;font-size:13px;font-weight:700;color:var(--mu);transition:.2s}
+.tab:hover{color:#fff}.tab.on{background:rgba(139,92,246,.25);color:#fff}
+.panel{display:none;padding:22px 20px 26px;min-height:340px}
+.panel.on{display:block;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--bd);margin-bottom:10px;transition:.2s}
+.row:hover{background:rgba(255,255,255,.07)}
+.row .ico{width:42px;height:42px;font-size:16px;border-radius:12px}
+.row div.i{flex:1;min-width:0}.row b{display:block;font-size:14px}.row small{color:var(--mu);font-size:12px}
+.row .btn{margin-left:auto}
+.btn.ok{background:rgba(46,230,182,.15);border:1px solid var(--t);color:var(--t);box-shadow:none}
+.hint{text-align:center;color:var(--mu);font-size:13px;margin-top:16px}
+.skins{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.skin{border-radius:18px;border:1px solid var(--bd);background:var(--card);padding:20px 8px 16px;text-align:center;transition:.3s}
+.skin:hover{background:rgba(255,255,255,.07);transform:translateY(-4px)}
+.skin.on{border-color:var(--t);box-shadow:0 0 0 1px var(--t),0 16px 44px -10px rgba(46,230,182,.5)}
+.skin svg{height:175px;width:auto;display:block;margin:0 auto 12px;transition:.3s}
+.skin:hover svg{transform:translateY(-5px)}
+.skin b{display:block;font-size:14px}.skin small{color:var(--mu);font-size:12px}
+.fr{width:46px;height:48px;flex:none}
+.dot{width:9px;height:9px;border-radius:50%;background:#555;flex:none}.dot.on{background:var(--t);box-shadow:0 0 10px var(--t)}
+.ping{font-size:12px;font-weight:800;color:var(--t)}
 
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:50px 30px;border-radius:30px;background:linear-gradient(135deg,rgba(109,40,217,.2),rgba(46,230,182,.06));border:1px solid var(--border);backdrop-filter:blur(10px)}
-.stat{text-align:center}
-.stat b{display:block;font-family:'Unbounded',sans-serif;font-size:clamp(1.9rem,3.6vw,2.8rem);background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{color:var(--muted);font-weight:600;font-size:.92rem}
+/* character */
+.pc{overflow:visible}
+.fig{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-.5px)}}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.arm-r{transform-origin:14px 9px}.arm-l{transform-origin:2px 9px}
+.arm-l{animation:swl 2.4s ease-in-out infinite alternate}
+@keyframes swl{from{transform:rotate(2deg)}to{transform:rotate(-2deg)}}
+.char:hover .arm-r,.skin:hover .arm-r,.dlchar:hover .arm-r{animation:wave .5s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-125deg)}to{transform:rotate(-165deg)}}
 
-/* premium */
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:860px;margin:0 auto}
-.plan{padding:36px 32px;border-radius:var(--radius);background:var(--card);border:1px solid var(--border);transition:transform .5s var(--ease)}
-.plan:hover{transform:translateY(-8px)}
-.plan.pro{position:relative;background:linear-gradient(160deg,rgba(139,92,246,.28),rgba(236,72,153,.1));border-color:rgba(196,181,253,.45);box-shadow:0 30px 80px -30px rgba(139,92,246,.8)}
-.plan.pro::after{content:"ПОПУЛЯРНО";position:absolute;top:18px;right:18px;font-size:.66rem;font-weight:800;letter-spacing:.1em;padding:5px 12px;border-radius:30px;background:var(--grad)}
-.plan h3{font-family:'Unbounded',sans-serif;font-size:1.2rem;margin-bottom:6px;display:flex;align-items:center;gap:10px}
-.plan h3 .i{color:var(--gold)}
-.plan .pr{font-size:2.2rem;font-weight:800;margin:8px 0 22px}
-.plan .pr small{font-size:.9rem;color:var(--muted);font-weight:600}
-.plan ul{list-style:none;display:flex;flex-direction:column;gap:12px}
-.plan li{display:flex;gap:11px;align-items:flex-start;color:#d9d2ec;font-size:.96rem}
-.plan li .i{color:var(--teal);margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.st{padding:30px 20px;text-align:center;border-radius:22px;background:var(--card);border:1px solid var(--bd)}
+.st b{display:block;font-family:'Unbounded';font-size:clamp(28px,4vw,44px);font-weight:800}
+.st span{color:var(--mu);font-size:14px}
 
-/* timeline */
-.tl{max-width:760px;margin:0 auto;position:relative;padding-left:34px}
-.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--violet),var(--teal),transparent)}
-.tl-item{position:relative;padding:24px 28px;border-radius:20px;background:var(--card);border:1px solid var(--border);margin-bottom:18px;transition:.4s var(--ease)}
-.tl-item:hover{transform:translateX(6px);border-color:rgba(196,181,253,.35)}
-.tl-item::before{content:"";position:absolute;left:-33px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--violet);box-shadow:0 0 14px var(--violet)}
-.tl-item time{font-size:.78rem;font-weight:800;color:var(--teal);letter-spacing:.06em}
-.tl-item h3{font-size:1.1rem;margin:4px 0 6px}
-.tl-item p{color:var(--muted);font-size:.94rem}
+.tl{max-width:760px;margin:auto;position:relative;padding-left:34px}
+.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--v),transparent)}
+.ti{position:relative;padding:20px 24px;border-radius:18px;background:var(--card);border:1px solid var(--bd);margin-bottom:16px}
+.ti:before{content:"";position:absolute;left:-33px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--v);box-shadow:0 0 0 4px rgba(139,92,246,.25)}
+.ti time{font-size:12px;font-weight:800;color:var(--t)}
+.ti h3{font-size:17px;margin:4px 0 6px}.ti p{color:var(--mu);font-size:14px}
 
-/* download */
-.dl-card{position:relative;padding:64px 40px;border-radius:36px;overflow:hidden;text-align:center;border:1px solid rgba(196,181,253,.25);background:radial-gradient(circle at 15% 0%,rgba(139,92,246,.45),transparent 52%),radial-gradient(circle at 85% 100%,rgba(46,230,182,.2),transparent 55%),#0f0a20}
-.dl-card h2{margin-bottom:12px}
-.dl-card>p{color:var(--muted);max-width:540px;margin:0 auto 32px;font-size:1.05rem}
-.rel{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
-.rel span{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:30px;background:rgba(255,255,255,.06);border:1px solid var(--border);font-size:.84rem;font-weight:700;color:var(--muted)}
-.rel b{color:#fff}
-.reqs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;text-align:left}
-.reqs div{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--border);font-size:.88rem;color:var(--muted)}
-.reqs b{display:block;color:#fff;font-size:.95rem;margin-bottom:2px}
+.dl{border-radius:30px;padding:56px 40px;background:linear-gradient(130deg,#3b1d8a,#6d28d9 55%,#0f766e);position:relative;overflow:hidden;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;box-shadow:0 40px 100px -30px rgba(109,40,217,.7)}
+.dl:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.2),transparent 45%),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 30px)}
+.dl>*{position:relative}
+.dl h2{font-size:clamp(26px,4vw,40px);margin-bottom:12px}
+.dl p{color:#e6defc;margin-bottom:24px}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.pill{padding:7px 14px;border-radius:99px;background:rgba(0,0,0,.28);font-size:13px;font-weight:700}
+.btn.wh{background:#fff;color:#2a1260;font-size:17px;padding:16px 34px;box-shadow:0 14px 40px -8px rgba(0,0,0,.5)}
+.btn.wh:hover{transform:translateY(-3px) scale(1.03)}
+.req{padding:22px;border-radius:20px;background:rgba(0,0,0,.28);backdrop-filter:blur(8px)}
+.req h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;color:var(--li)}
+.req li{list-style:none;padding:6px 0;font-size:14px;display:flex;gap:10px}
+.req li:before{content:"✓";color:var(--t);font-weight:800}
+.dlchar{height:150px;margin-top:16px;display:flex;justify-content:center;gap:10px}
+.dlchar svg{height:100%;width:auto}
 
-/* faq */
-.faq{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-.fi{border-radius:18px;background:var(--card);border:1px solid var(--border);overflow:hidden;transition:.4s}
-.fi.open{border-color:rgba(196,181,253,.35);background:rgba(255,255,255,.06)}
-.fq{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 26px;background:none;border:none;font-weight:700;font-size:1.02rem;text-align:left;cursor:pointer}
-.plus{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.07);display:grid;place-items:center;transition:transform .5s var(--ease),background .3s}
-.fi.open .plus{transform:rotate(135deg);background:var(--grad)}
-.fa{max-height:0;overflow:hidden;transition:max-height .6s var(--ease)}
-.fa p{padding:0 26px 24px;color:var(--muted)}
+.faq{max-width:760px;margin:auto}
+details{border-radius:16px;background:var(--card);border:1px solid var(--bd);margin-bottom:12px;transition:.2s}
+details[open]{border-color:rgba(139,92,246,.45);background:rgba(139,92,246,.07)}
+summary{list-style:none;padding:18px 22px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:22px;color:var(--v);transition:.3s;line-height:1}
+details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 22px 20px;color:var(--mu);font-size:15px}
 
-footer{padding:50px 0 40px;border-top:1px solid var(--border);margin-top:40px}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:.88rem}
-.foot a:hover{color:#fff}.foot-links{display:flex;gap:26px}
+footer{border-top:1px solid var(--bd);padding:40px 0;color:var(--mu);font-size:13px}
+.ft{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.ft a:hover{color:#fff}
+.disc{margin-top:18px;font-size:12px;opacity:.7}
 
-#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);z-index:300;padding:14px 24px;border-radius:16px;background:rgba(20,12,40,.92);backdrop-filter:blur(14px);border:1px solid rgba(46,230,182,.4);font-weight:700;display:flex;align-items:center;gap:10px;transition:transform .6s var(--ease);box-shadow:0 20px 60px rgba(0,0,0,.6)}
-#toast.show{transform:translate(-50%,0)}#toast .i{color:var(--teal)}
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);padding:14px 22px;border-radius:14px;background:rgba(20,16,42,.95);border:1px solid var(--v);box-shadow:0 20px 50px rgba(0,0,0,.5);font-size:14px;font-weight:600;z-index:200;transition:.45s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
 
-.reveal{opacity:0;transform:translateY(40px);filter:blur(6px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
-.reveal.in{opacity:1;transform:none;filter:none}
-.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
-
-@media(max-width:1060px){
-  .app{grid-template-columns:190px 1fr}.a-right{display:none}
-  .show{grid-template-columns:1fr}
-  .tabs{flex-direction:row;overflow-x:auto;padding-bottom:6px}
-  .tab{flex:none;min-width:230px}
-  .bento{grid-template-columns:repeat(2,1fr)}.s2,.s3,.s4{grid-column:span 1}.s4{grid-column:span 2}
+@media(max-width:900px){
+ nav.top{position:fixed;top:68px;left:0;right:0;flex-direction:column;gap:0;background:rgba(7,5,15,.97);padding:10px 22px 20px;border-bottom:1px solid var(--bd);transform:translateY(-130%);transition:.35s;z-index:-1}
+ nav.top.open{transform:none}
+ nav.top a{padding:14px 0;border-bottom:1px solid var(--bd)}
+ .burger{display:block}.hd .btn.sm{display:none}
+ .ab{grid-template-columns:1fr}.side{display:none}
+ .cols{grid-template-columns:1fr}
+ .bento{grid-template-columns:1fr 1fr}.s2,.s3,.s4{grid-column:span 2}
+ .stats{grid-template-columns:1fr 1fr}
+ .dl{grid-template-columns:1fr;padding:38px 24px}
+ .skins{grid-template-columns:1fr 1fr}
 }
-@media(max-width:760px){
-  .nav-links,.nav-cta{display:none}.burger{display:grid}
-  .app{grid-template-columns:1fr}.a-side{display:none}
-  .a-cards{grid-template-columns:1fr 1fr}.a-cards .vc:nth-child(3){display:none}
-  .char{display:none!important}
-  .stats{grid-template-columns:1fr 1fr;gap:34px}
-  .plans,.reqs{grid-template-columns:1fr}
-  .skins{grid-template-columns:1fr 1fr}
-  .bento{grid-template-columns:1fr}.s4{grid-column:span 1}
-  section{padding:80px 0}.hero{padding-top:120px}
-  .dl-card{padding:48px 22px}
-  .foot{justify-content:center;text-align:center}
+@media(max-width:560px){
+ .bt{max-width:100%}.char{display:none}
+ .vers{grid-template-columns:1fr 1fr}
+ .bento{grid-template-columns:1fr}.s2,.s3,.s4{grid-column:auto}
+ .hero{padding-top:120px}section{padding:64px 0}
 }
-@media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition-duration:.01ms!important}
-  .reveal{opacity:1;transform:none;filter:none}
-}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<canvas id="bg"></canvas>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div id="glow"></div><div id="bar"></div>
 
-<!-- SVG-иконки -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8l-9-5-9 5v8l9 5z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></symbol>
-  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
-  <symbol id="i-news" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
-  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 3a2 2 0 014 0v2h4a1 1 0 011 1v4h-2a2 2 0 100 4h2v4a1 1 0 01-1 1h-4v-2a2 2 0 10-4 0v2H6a1 1 0 01-1-1v-4h2a2 2 0 100-4H5V6a1 1 0 011-1h4z"/></symbol>
-  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 3L3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 01-8 0z"/></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 15c2.5.7 4 2.7 4 6"/></symbol>
-  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 7l4 4 5-7 5 7 4-4-2 12H5z"/></symbol>
-  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></symbol>
-  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 004 0"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-3-6.7L21 8M21 3v5h-5"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></symbol>
-  <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
-</svg>
-
-<canvas id="bg-canvas"></canvas>
-<div class="blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
-<div class="glow" id="glow"></div>
-<div id="bar"></div>
-
-<!-- ===== ШАПКА ===== -->
-<header id="header">
-  <div class="container">
-    <nav>
-      <a href="#top" class="logo"><span class="logo-mark">L</span>Luxe Launcher</a>
-      <ul class="nav-links">
-        <li><a href="#features">Возможности</a></li>
-        <li><a href="#showcase">Интерфейс</a></li>
-        <li><a href="#premium">Premium</a></li>
-        <li><a href="#changelog">Новости</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul>
-      <a href="https://github.com/gfpmmp-del/luxe-launcher/releases" target="_blank" rel="noopener" class="btn btn-primary btn-sm nav-cta">Скачать</a>
-      <button class="burger" id="burger" aria-label="Меню">☰</button>
-    </nav>
-  </div>
-</header>
-<div class="mobile-menu" id="mmenu">
-  <a href="#features">Возможности</a><a href="#showcase">Интерфейс</a><a href="#premium">Premium</a><a href="#changelog">Новости</a><a href="#faq">FAQ</a>
-  <a href="https://github.com/gfpmmp-del/luxe-launcher/releases" target="_blank" rel="noopener" class="btn btn-primary">Скачать</a>
-</div>
+<header id="hdr"><div class="wrap hd">
+ <a href="#top" class="logo"><i>L</i>Luxe Launcher</a>
+ <nav class="top" id="nav">
+  <a href="#features">Возможности</a><a href="#demo">Демо</a><a href="#news">Обновления</a><a href="#faq">FAQ</a>
+  <a href="https://github.com/gfpmmp-del/luxe-launcher/releases" target="_blank" rel="noopener">Скачать</a>
+ </nav>
+ <a class="btn pr sm mag" href="https://github.com/gfpmmp-del/luxe-launcher/releases" target="_blank" rel="noopener">⬇ Скачать</a>
+ <button class="burger" id="burger" aria-label="Меню">☰</button>
+</div></header>
 
 <main id="top">
+<div class="hero"><div class="wrap">
+ <span class="badge"><b></b>Версия <span class="rv-ver">4.0.1</span> · для Windows</span>
+ <h1>Minecraft, который <span class="grad">запускается красиво</span></h1>
+ <p class="lead">Версии, моды, скины, сервера и друзья — в одном стеклянном окне. Быстро, чисто и приятно глазу.</p>
+ <div class="acts">
+  <a class="btn pr mag" href="https://github.com/gfpmmp-del/luxe-launcher/releases" target="_blank" rel="noopener">⬇ Скачать бесплатно</a>
+  <a class="btn gh" href="#demo">Посмотреть интерфейс</a>
+ </div>
+ <p class="note">Нажми «Играть» в окне ниже — это интерактивное демо</p>
 
-<!-- ===== HERO ===== -->
-<div class="hero">
-  <div class="container">
-    <div class="badge reveal"><span class="dot"></span> Версия <span id="verBadge">4.0.1</span> уже доступна <b>Новое</b></div>
-    <h1 class="reveal d1">Minecraft, который<br>запускается <span class="grad-text">красиво</span></h1>
-    <p class="lead reveal d2">Luxe Launcher — стеклянный лаунчер со всем нужным в одном окне: версии, Fabric, Forge, OptiFine, моды, скины, плащи, друзья и серверы.</p>
-    <div class="hero-actions reveal d3">
-      <a href="https://github.com/gfpmmp-del/luxe-launcher/releases" target="_blank" rel="noopener" class="btn btn-primary btn-lg magnet"><svg class="i"><use href="#i-download"/></svg>Скачать бесплатно</a>
-      <a href="#showcase" class="btn btn-ghost btn-lg">Посмотреть интерфейс</a>
+ <div class="stage" id="stage"><div class="app" id="app">
+  <div class="wb"><i></i><i></i><i></i><span>LUXE LAUNCHER</span></div>
+  <div class="ab">
+   <aside class="side">
+    <div class="su"><span id="sideHead"></span><div><b>LuxeDeveloper</b><small>Версия 4.0.1</small></div></div>
+    <a class="on">🏠 Главная</a><a>📦 Установки</a><a>🌐 Сервера</a><a>📰 Новости</a><a>🧩 Моды</a><a>👕 Скины</a><a>👥 Друзья</a><a>🧣 Плащи</a><a>⚙️ Настройки</a>
+   </aside>
+   <div class="main">
+    <div class="search">🔍 Поиск версий, модов, серверов…</div>
+    <div class="banner">
+     <div class="bt">
+      <h3>Погрузись в бесконечный мир Minecraft!</h3>
+      <p>Выбирай версию, ставь моды и играй — всё в одном месте.</p>
+      <div class="ba"><button class="play" id="play">▶ Играть</button><span class="vsel" id="vsel">Версия 26.3 ▾</span></div>
+      <div class="prog" id="prog"><i></i><span></span></div>
+     </div>
+     <div class="char" id="bannerChar"></div>
     </div>
-    <div class="hero-meta reveal d4">
-      <span><svg class="i"><use href="#i-check"/></svg>Бесплатно</span>
-      <span><svg class="i"><use href="#i-check"/></svg>Без рекламы и навязчивых окон</span>
-      <span><svg class="i"><use href="#i-check"/></svg>Релизы открыты на GitHub</span>
-    </div>
-
-    <!-- ИНТЕРАКТИВНЫЙ МАКЕТ -->
-    <div class="stage reveal">
-      <div class="app" id="app">
-        <aside class="a-side">
-          <div class="a-brand"><span class="a-logo">L</span><div><b>Luxe Launcher</b><small>MINECRAFT</small></div></div>
-          <div class="a-user"><span class="a-ava"></span><div><b>LuxeDeveloper</b><small><i></i>Онлайн</small></div></div>
-          <div class="a-nav">
-            <div class="on"><svg class="i"><use href="#i-home"/></svg>Главная</div>
-            <div><svg class="i"><use href="#i-box"/></svg>Установки</div>
-            <div><svg class="i"><use href="#i-server"/></svg>Сервера</div>
-            <div><svg class="i"><use href="#i-news"/></svg>Новости</div>
-            <div><svg class="i"><use href="#i-puzzle"/></svg>Моды</div>
-            <div><svg class="i"><use href="#i-shirt"/></svg>Скины</div>
-            <div><svg class="i"><use href="#i-users"/></svg>Друзья</div>
-          </div>
-          <div class="a-prem"><b><svg class="i"><use href="#i-crown"/></svg>Luxe Premium</b><small>Больше возможностей!</small><span>Улучшить →</span></div>
-        </aside>
-
-        <section class="a-main">
-          <div class="a-top">
-            <div class="a-search"><svg class="i"><use href="#i-search"/></svg>Поиск версий, модов, серверов…<svg class="i"><use href="#i-star"/></svg></div>
-            <div class="a-icbtn"><svg class="i"><use href="#i-bell"/></svg><em>1</em></div>
-          </div>
-
-          <div class="a-banner">
-            <div class="a-prog" id="prog">
-              <div><b id="progTitle">Загрузка Minecraft 26.3…</b><span id="progInfo">0%</span></div>
-              <div class="tr"><i id="progBar"></i></div>
-            </div>
-
-            <!-- ПИКСЕЛЬНЫЙ ПЕРСОНАЖ -->
-            <div class="char" aria-hidden="true">
-              <svg viewBox="0 0 16 34" shape-rendering="crispEdges">
-                <!-- тень на земле -->
-                <ellipse cx="8" cy="33" rx="6.5" ry="1" fill="rgba(0,0,0,.38)"/>
-
-                <!-- плащ (виден по бокам) -->
-                <rect x="3" y="20" width="1" height="6" fill="#4c1d95"/>
-                <rect x="12" y="20" width="1" height="6" fill="#4c1d95"/>
-
-                <!-- ноги -->
-                <rect x="4" y="20" width="4" height="8" fill="#1e1b4b"/>
-                <rect x="8" y="20" width="4" height="8" fill="#17143a"/>
-                <rect x="4" y="20" width="1" height="8" fill="#2a2566"/>
-                <!-- ботинки -->
-                <rect x="4" y="28" width="4" height="4" fill="#0f0a1f"/>
-                <rect x="8" y="28" width="4" height="4" fill="#0b0716"/>
-                <rect x="4" y="28" width="4" height="1" fill="#2a1f45"/>
-                <rect x="8" y="28" width="4" height="1" fill="#241a3d"/>
-
-                <!-- туловище -->
-                <rect x="4" y="8" width="8" height="12" fill="#7c3aed"/>
-                <rect x="4" y="8" width="2" height="12" fill="#8b5cf6"/>
-                <rect x="10" y="8" width="2" height="12" fill="#6d28d9"/>
-                <rect x="4" y="14" width="8" height="1" fill="rgba(255,255,255,.07)"/>
-                <!-- воротник -->
-                <rect x="6" y="8" width="4" height="1" fill="#c99a72"/>
-                <rect x="7" y="9" width="2" height="1" fill="#c99a72"/>
-                <!-- корона -->
-                <rect x="5" y="12" width="6" height="2" fill="#ffd27a"/>
-                <rect x="5" y="11" width="1" height="1" fill="#ffd27a"/>
-                <rect x="7" y="10" width="2" height="2" fill="#ffd27a"/>
-                <rect x="10" y="11" width="1" height="1" fill="#ffd27a"/>
-                <rect x="5" y="13" width="6" height="1" fill="#f59e0b"/>
-                <rect x="7" y="12" width="2" height="1" fill="#ec4899"/>
-                <!-- пояс -->
-                <rect x="4" y="18" width="8" height="1" fill="#2e1065"/>
-                <rect x="7" y="18" width="2" height="1" fill="#ffd27a"/>
-                <!-- низ туники -->
-                <rect x="4" y="19" width="8" height="1" fill="#5b21b6"/>
-
-                <!-- левая рука -->
-                <rect x="0" y="8" width="4" height="8" fill="#6d28d9"/>
-                <rect x="3" y="8" width="1" height="8" fill="#5b21b6"/>
-                <rect x="0" y="16" width="4" height="4" fill="#c99a72"/>
-                <rect x="3" y="16" width="1" height="4" fill="#b5845c"/>
-                <rect x="0" y="8" width="4" height="2" fill="#a78bfa"/>
-
-                <!-- правая рука (машет при наведении) -->
-                <g class="armR">
-                  <rect x="12" y="8" width="4" height="8" fill="#6d28d9"/>
-                  <rect x="12" y="8" width="1" height="8" fill="#7c3aed"/>
-                  <rect x="12" y="16" width="4" height="4" fill="#c99a72"/>
-                  <rect x="12" y="16" width="1" height="4" fill="#d9ad88"/>
-                  <rect x="12" y="8" width="4" height="2" fill="#a78bfa"/>
-                </g>
-
-                <!-- голова -->
-                <rect x="4" y="0" width="8" height="8" fill="#c99a72"/>
-                <rect x="4" y="7" width="8" height="1" fill="rgba(0,0,0,.14)"/>
-                <!-- волосы -->
-                <rect x="4" y="0" width="8" height="2" fill="#3b2416"/>
-                <rect x="4" y="2" width="1" height="3" fill="#3b2416"/>
-                <rect x="11" y="2" width="1" height="3" fill="#3b2416"/>
-                <rect x="5" y="2" width="2" height="1" fill="#3b2416"/>
-                <rect x="9" y="2" width="3" height="1" fill="#3b2416"/>
-                <rect x="6" y="0" width="3" height="1" fill="#523320"/>
-                <!-- глаза -->
-                <g class="eyes">
-                  <rect x="5" y="4" width="2" height="1" fill="#fff"/>
-                  <rect x="9" y="4" width="2" height="1" fill="#fff"/>
-                  <rect x="6" y="4" width="1" height="1" fill="#6d28d9"/>
-                  <rect x="9" y="4" width="1" height="1" fill="#6d28d9"/>
-                </g>
-                <!-- брови -->
-                <rect x="5" y="3" width="2" height="1" fill="#2a180d"/>
-                <rect x="9" y="3" width="2" height="1" fill="#2a180d"/>
-                <!-- нос и рот -->
-                <rect x="7" y="5" width="2" height="1" fill="#b5845c"/>
-                <rect x="6" y="6" width="4" height="1" fill="#8a4b3a"/>
-                <rect x="7" y="6" width="2" height="1" fill="#a65f49"/>
-              </svg>
-            </div>
-
-            <h3>Погрузись в бесконечный мир <span>Minecraft!</span></h3>
-            <p>Исследуй, строй, выживай и играй с друзьями.</p>
-            <div class="a-play-row">
-              <button class="a-play" id="playBtn"><svg class="i"><use href="#i-play"/></svg><span id="playTxt">Играть</span></button>
-              <div class="a-sel"><span class="cube">▣</span><div><small>Последняя версия</small><b id="selVer">26.3</b></div><svg class="i"><use href="#i-down"/></svg></div>
-            </div>
-          </div>
-
-          <div class="a-chips" id="chips">
-            <span class="chip on">Новые</span><span class="chip">OptiFine</span><span class="chip">Fabric</span><span class="chip">Forge</span><span class="chip">Визуалы</span><span class="chip">Кряки</span>
-          </div>
-
-          <div class="a-cards" id="cards">
-            <div class="vc sel" data-v="26.3"><div class="vc-img" style="--a:#3a1d63;--b:#c05a93;--m:#1d0b36"><em>Vanilla</em></div><div class="vc-body"><b>26.3</b><small><svg class="i"><use href="#i-check"/></svg>Последняя версия</small><button class="vc-btn"><svg class="i"><use href="#i-play"/></svg>Играть</button></div></div>
-            <div class="vc" data-v="26.2"><div class="vc-img" style="--a:#1d2b6b;--b:#f0a46a;--m:#241046"><em>Vanilla</em></div><div class="vc-body"><b>26.2</b><small><svg class="i"><use href="#i-check"/></svg>Рекомендуемая</small><button class="vc-btn"><svg class="i"><use href="#i-play"/></svg>Играть</button></div></div>
-            <div class="vc" data-v="26.1.2"><div class="vc-img" style="--a:#43206e;--b:#e8836f;--m:#2a1250"><em>Vanilla</em></div><div class="vc-body"><b>26.1.2</b><small class="d"><svg class="i"><use href="#i-download"/></svg>Популярная</small><button class="vc-btn alt"><svg class="i"><use href="#i-download"/></svg>Скачать</button></div></div>
-          </div>
-        </section>
-
-        <aside class="a-right">
-          <div class="a-box">
-            <h4>Новости <span>Все новости →</span></h4>
-            <div class="news"><i style="--a:#4a2a7a;--b:#f2a36a"></i><div><b>Стеклянный интерфейс, аккаунты Luxe и маскот</b><small>16.04.2025</small></div></div>
-            <div class="news"><i style="--a:#1a1840;--b:#c0568a"></i><div><b>Ровное окно, прогресс загрузок и мод для 26.3</b><small>01.04.2025</small></div></div>
-            <div class="news"><i style="--a:#33205c;--b:#e0805c"></i><div><b>Luxe Visuals и обновление сборок</b><small>28.03.2025</small></div></div>
-          </div>
-          <div class="a-box">
-            <h4>Быстрый запуск</h4>
-            <div class="quick"><svg class="i"><use href="#i-box"/></svg><div>Последняя версия<small>26.3</small></div></div>
-            <div class="quick"><svg class="i"><use href="#i-puzzle"/></svg><div>Fabric-версии<small>Оптимизация и моды</small></div></div>
-            <div class="quick"><svg class="i"><use href="#i-server"/></svg><div>Сервера<small>Найти сервер</small></div></div>
-          </div>
-        </aside>
+    <div class="chips" id="chips"><button class="chip on">Новые</button><button class="chip">OptiFine</button><button class="chip">Fabric</button><button class="chip">Forge</button><button class="chip">Визуалы</button></div>
+    <div class="cols">
+     <div>
+      <p class="lab">Версии</p>
+      <div class="vers" id="vers">
+       <button class="vc on" data-v="26.3"><b>26.3</b><small>Minecraft</small><br><em>Последняя</em></button>
+       <button class="vc" data-v="26.2"><b>26.2</b><small>Minecraft</small><br><em>Рекомендуемая</em></button>
+       <button class="vc" data-v="26.1.2"><b>26.1.2</b><small>Minecraft</small><br><em>Популярная</em></button>
       </div>
+      <div class="mods">
+       <span class="mini"><i class="ico" style="--a:#22c55e;--b:#15803d">J</i>JourneyMap</span>
+       <span class="mini"><i class="ico" style="--a:#f59e0b;--b:#b45309">O</i>OptiFine</span>
+       <span class="mini"><i class="ico" style="--a:#3b82f6;--b:#1d4ed8">E</i>JEI</span>
+       <span class="mini"><i class="ico" style="--a:#ec4899;--b:#9d174d">B</i>Better Minecraft</span>
+      </div>
+     </div>
+     <div class="rp">
+      <div class="box"><b>⚡ Быстрый запуск</b><small>Последняя сборка · 26.3</small></div>
+      <div class="box">
+       <p class="lab" style="margin-bottom:10px">Новости</p>
+       <div class="nw"><b>Стеклянный интерфейс, аккаунты Luxe и маскот</b><small>16.04.2025</small></div>
+       <div class="nw"><b>Ровное окно, прогресс загрузок и мод для 26.3</b><small>01.04.2025</small></div>
+      </div>
+     </div>
     </div>
-    <p class="hint"><svg class="i"><use href="#i-bolt"/></svg>Это живой макет — нажми «Играть» или выбери версию</p>
-
-    <div class="marquee" aria-hidden="true">
-      <div class="track" id="track"></div>
-    </div>
+   </div>
   </div>
-</div>
+ </div></div>
+</div></div>
 
-<!-- ===== ВОЗМОЖНОСТИ ===== -->
-<section id="features">
-  <div class="container">
-    <div class="sec-head">
-      <span class="eyebrow reveal">Возможности</span>
-      <h2 class="reveal d1">Всё для игры — в одном окне</h2>
-      <p class="reveal d2">Не нужно держать открытыми пять программ. Версии, моды, скины и друзья живут рядом.</p>
-    </div>
-    <div class="bento">
-      <div class="bc s4 reveal">
-        <div class="f-ic"><svg class="i"><use href="#i-box"/></svg></div>
-        <h3>Установки и версии</h3>
-        <p>Свежие релизы, рекомендуемые и стабильные версии с понятными метками. Создавай отдельные установки под каждый стиль игры и запускай их в один клик.</p>
-        <div class="tags"><span>Vanilla</span><span>Fabric</span><span>Forge</span><span>OptiFine</span><span>Быстрый запуск</span></div>
-      </div>
-      <div class="bc s2 reveal d1">
-        <div class="f-ic"><svg class="i"><use href="#i-search"/></svg></div>
-        <h3>Умный поиск</h3>
-        <p>Версии, моды и серверы находятся из одной строки.</p>
-        <div class="mini-search"><svg class="i"><use href="#i-search"/></svg>journey…<kbd>Ctrl K</kbd></div>
-      </div>
-      <div class="bc s2 reveal">
-        <div class="f-ic"><svg class="i"><use href="#i-puzzle"/></svg></div>
-        <h3>Моды в один клик</h3>
-        <p>JourneyMap, OptiFine, JEI, Tinkers Construct и сотни других — без ручного копирования файлов.</p>
-      </div>
-      <div class="bc s2 reveal d1">
-        <div class="f-ic"><svg class="i"><use href="#i-shirt"/></svg></div>
-        <h3>Скины и плащи</h3>
-        <p>Меняй облик и плащ прямо в лаунчере и сразу смотри, как это выглядит.</p>
-      </div>
-      <div class="bc s2 reveal d2">
-        <div class="f-ic"><svg class="i"><use href="#i-users"/></svg></div>
-        <h3>Друзья и серверы</h3>
-        <p>Смотри, кто онлайн, и заходи на сервер вместе — без копирования адресов.</p>
-      </div>
-      <div class="bc s3 reveal">
-        <div class="f-ic"><svg class="i"><use href="#i-eye"/></svg></div>
-        <h3>Luxe Visuals</h3>
-        <p>Собственный визуальный мод в сборках: красивее картинка, ничего лишнего не ломается (fabric-api остаётся нетронутым).</p>
-      </div>
-      <div class="bc s3 reveal d1">
-        <div class="f-ic"><svg class="i"><use href="#i-refresh"/></svg></div>
-        <h3>Плавные загрузки и автообновление</h3>
-        <p>Наглядный прогресс загрузки и обновление самого лаунчера: ты всегда на свежей версии.</p>
-        <div class="bar-demo"><i></i></div>
-      </div>
-    </div>
+<div class="mq"><div>
+ <span>✦ Быстрый запуск</span><span>✦ Fabric</span><span>✦ Forge</span><span>✦ OptiFine</span><span>✦ Моды в один клик</span><span>✦ Скины и плащи</span><span>✦ Друзья</span><span>✦ Сервера</span><span>✦ Стеклянный интерфейс</span>
+ <span>✦ Быстрый запуск</span><span>✦ Fabric</span><span>✦ Forge</span><span>✦ OptiFine</span><span>✦ Моды в один клик</span><span>✦ Скины и плащи</span><span>✦ Друзья</span><span>✦ Сервера</span><span>✦ Стеклянный интерфейс</span>
+</div></div>
+
+<section id="features"><div class="wrap">
+ <div class="sh rv"><span class="tag">Возможности</span><h2>Всё для игры — <span class="grad">без лишнего</span></h2><p>Один лаунчер вместо десятка окон и папок.</p></div>
+ <div class="bento">
+  <div class="bc s4 rv"><span class="em">⚡</span><h3>Запуск в один клик</h3><p>Выбери версию — Последняя, Рекомендуемая или Популярная — и жми «Играть». Лаунчер сам скачает всё нужное и покажет прогресс.</p></div>
+  <div class="bc s2 rv"><span class="em">🧩</span><h3>Моды</h3><p>JourneyMap, OptiFine, JEI и другие — ставятся в один клик.</p></div>
+  <div class="bc s2 rv"><span class="em">👕</span><h3>Скины и плащи</h3><p>Меняй образ и плащ прямо в лаунчере.</p></div>
+  <div class="bc s2 rv"><span class="em">🌐</span><h3>Сервера</h3><p>Список серверов с онлайном и пингом.</p></div>
+  <div class="bc s2 rv"><span class="em">👥</span><h3>Друзья</h3><p>Смотри, кто в сети, и зови в игру.</p></div>
+  <div class="bc s3 rv"><span class="em">📦</span><h3>Установки и загрузчики</h3><p>Vanilla, Fabric, Forge, OptiFine — каждая сборка в своём аккуратном профиле.</p></div>
+  <div class="bc s3 rv"><span class="em">🔮</span><h3>Стеклянный интерфейс</h3><p>Тёмная фиолетовая тема, плавные анимации и ровное окно без лишнего шума.</p></div>
+ </div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+ <div class="sh rv"><span class="tag">Демо</span><h2>Потрогай <span class="grad">лаунчер</span></h2><p>Это интерактивный пример. Данные в нём вымышленные.</p></div>
+ <div class="demo rv">
+  <div class="wb"><i></i><i></i><i></i><span>LUXE LAUNCHER</span></div>
+  <div class="tabs" id="tabs"><button class="tab on" data-t="p1">🧩 Моды</button><button class="tab" data-t="p2">👕 Скины и плащи</button><button class="tab" data-t="p3">🌐 Сервера</button><button class="tab" data-t="p4">👥 Друзья</button></div>
+  <div class="panel on" id="p1"></div>
+  <div class="panel" id="p2"><div class="skins" id="skinGrid"></div><p class="hint">Нажми на карточку, чтобы выбрать образ — персонаж в баннере выше тоже поменяется</p></div>
+  <div class="panel" id="p3"></div>
+  <div class="panel" id="p4"></div>
+ </div>
+</div></section>
+
+<section><div class="wrap"><div class="stats">
+ <div class="st rv"><b data-n="1">0</b><span>клик до запуска</span></div>
+ <div class="st rv"><b data-n="0">0</b><span>₽ за лаунчер</span></div>
+ <div class="st rv"><b data-n="3">0</b><span>загрузчика: Fabric, Forge, OptiFine</span></div>
+ <div class="st rv"><b class="rv-ver">4.0.1</b><span>текущая версия</span></div>
+</div></div></section>
+
+<section id="news"><div class="wrap">
+ <div class="sh rv"><span class="tag">Обновления</span><h2>Что нового</h2><p>Лаунчер развивается каждую неделю.</p></div>
+ <div class="tl">
+  <div class="ti rv"><time>16.04.2025</time><h3>Стеклянный интерфейс, аккаунты Luxe и маскот</h3><p>Новый внешний вид окна, аккаунты Luxe и персонаж-маскот на главной.</p></div>
+  <div class="ti rv"><time>01.04.2025</time><h3>Ровное окно, прогресс загрузок и мод для 26.3</h3><p>Окно стало ровнее, загрузки показывают прогресс, добавлена поддержка мода для 26.3.</p></div>
+  <div class="ti rv"><time>28.03.2025</time><h3>Luxe Visuals и обновление сборок</h3><p>Визуальные улучшения Luxe Visuals и обновлённые сборки.</p></div>
+ </div>
+</div></section>
+
+<section id="download"><div class="wrap">
+ <div class="dl rv">
+  <div>
+   <h2>Скачай Luxe Launcher <span class="rv-ver">4.0.1</span></h2>
+   <p>Бесплатно, для Windows. Скачивание откроется на GitHub Releases.</p>
+   <div class="pills"><span class="pill">Версия <span class="rv-ver">4.0.1</span></span><span class="pill" id="pDate" style="display:none"></span><span class="pill" id="pDl" style="display:none"></span></div>
+   <a class="btn wh mag" href="https://github.com/gfpmmp-del/luxe-launcher/releases" target="_blank" rel="noopener">⬇ Скачать для Windows</a>
   </div>
-</section>
-
-<!-- ===== ПОКАЗ ИНТЕРФЕЙСА ===== -->
-<section id="showcase" style="padding-top:30px">
-  <div class="container">
-    <div class="sec-head">
-      <span class="eyebrow reveal">Интерфейс</span>
-      <h2 class="reveal d1">Потрогай лаунчер прямо здесь</h2>
-      <p class="reveal d2">Выбирай раздел и пробуй: ставь моды, меняй скин, смотри серверы.</p>
-    </div>
-    <div class="show">
-      <div class="tabs reveal" id="tabs">
-        <button class="tab on" data-tab="mods"><h3><svg class="i"><use href="#i-puzzle"/></svg>Моды</h3><p>Ставь моды одной кнопкой. Лаунчер сам подберёт нужную версию.</p></button>
-        <button class="tab" data-tab="skins"><h3><svg class="i"><use href="#i-shirt"/></svg>Скины и плащи</h3><p>Примеряй образы и плащи и выбирай любимый.</p></button>
-        <button class="tab" data-tab="servers"><h3><svg class="i"><use href="#i-server"/></svg>Сервера</h3><p>Список серверов с онлайном и пингом, заходи в один клик.</p></button>
-        <button class="tab" data-tab="friends"><h3><svg class="i"><use href="#i-users"/></svg>Друзья</h3><p>Видишь, кто в сети и во что играет, и можешь присоединиться.</p></button>
-      </div>
-
-      <div class="win reveal d1">
-        <div class="win-bar"><i></i><i></i><i></i><span>LUXE LAUNCHER</span></div>
-
-        <div class="panel on" data-panel="mods">
-          <div class="row"><span class="ic" style="--c1:#8b5cf6;--c2:#6d28d9"><svg class="i"><use href="#i-search"/></svg></span><div class="grow"><b>JourneyMap</b><small>Мини-карта и навигация</small></div><button class="rbtn">Установить</button></div>
-          <div class="row"><span class="ic" style="--c1:#ec4899;--c2:#8b5cf6"><svg class="i"><use href="#i-bolt"/></svg></span><div class="grow"><b>OptiFine</b><small>Больше FPS</small></div><button class="rbtn">Установить</button></div>
-          <div class="row"><span class="ic" style="--c1:#2ee6b6;--c2:#0f766e"><svg class="i"><use href="#i-news"/></svg></span><div class="grow"><b>JEI</b><small>Удобный крафт</small></div><button class="rbtn">Установить</button></div>
-          <div class="row"><span class="ic" style="--c1:#f59e0b;--c2:#ec4899"><svg class="i"><use href="#i-star"/></svg></span><div class="grow"><b>Better Minecraft</b><small>Новые механики</small></div><button class="rbtn">Установить</button></div>
-          <div class="row"><span class="ic" style="--c1:#6366f1;--c2:#8b5cf6"><svg class="i"><use href="#i-cog"/></svg></span><div class="grow"><b>Tinkers Construct</b><small>Инструменты</small></div><button class="rbtn">Установить</button></div>
-        </div>
-
-        <div class="panel" data-panel="skins">
-          <div class="skins" id="skins">
-            <div class="skin on"><div class="pix" style="--sk:#c99a72;--cl:#6d28d9;--cp:#a78bfa"><span class="c"></span><span class="h"></span><span class="b"></span></div><b>Фиолетовый</b><small>Выбран</small></div>
-            <div class="skin"><div class="pix" style="--sk:#b8865f;--cl:#0f766e;--cp:#2ee6b6"><span class="c"></span><span class="h"></span><span class="b"></span></div><b>Бирюзовый</b><small>Плащ Luxe</small></div>
-            <div class="skin"><div class="pix" style="--sk:#e0b48e;--cl:#be185d;--cp:#f472b6"><span class="c"></span><span class="h"></span><span class="b"></span></div><b>Розовый</b><small>Без плаща</small></div>
-            <div class="skin"><div class="pix" style="--sk:#9a7355;--cl:#b45309;--cp:#fbbf24"><span class="c"></span><span class="h"></span><span class="b"></span></div><b>Золотой</b><small>Premium</small></div>
-          </div>
-          <p class="ex" style="margin-top:20px">Нажми на карточку, чтобы выбрать образ</p>
-        </div>
-
-        <div class="panel" data-panel="servers">
-          <div class="row"><span class="stat-dot"></span><div class="grow"><b>Survival Hub</b><small>1 248 / 2 000 игроков</small><div class="srv-bar"><i style="width:62%"></i></div></div><span class="ping">24 мс</span><button class="rbtn">Играть</button></div>
-          <div class="row"><span class="stat-dot"></span><div class="grow"><b>Creative World</b><small>412 / 1 000 игроков</small><div class="srv-bar"><i style="width:41%"></i></div></div><span class="ping">31 мс</span><button class="rbtn">Играть</button></div>
-          <div class="row"><span class="stat-dot"></span><div class="grow"><b>Mini-Games</b><small>893 / 1 500 игроков</small><div class="srv-bar"><i style="width:59%"></i></div></div><span class="ping">45 мс</span><button class="rbtn">Играть</button></div>
-          <div class="row"><span class="stat-dot off"></span><div class="grow"><b>Anarchy Land</b><small>Сервер недоступен</small><div class="srv-bar"><i style="width:0"></i></div></div><span class="ping" style="color:#6b6480">—</span><button class="rbtn done">Офлайн</button></div>
-          <p class="ex">Примеры серверов для демонстрации</p>
-        </div>
-
-        <div class="panel" data-panel="friends">
-          <div class="row"><span class="ic" style="--c1:#8b5cf6;--c2:#ec4899">A</span><div class="grow"><b>Alex_Craft</b><small>Играет · Minecraft 26.3</small></div><span class="stat-dot"></span><button class="rbtn">Присоединиться</button></div>
-          <div class="row"><span class="ic" style="--c1:#2ee6b6;--c2:#6d28d9">N</span><div class="grow"><b>NoobMaster</b><small>В лаунчере · выбирает версию</small></div><span class="stat-dot"></span><button class="rbtn">Написать</button></div>
-          <div class="row"><span class="ic" style="--c1:#f59e0b;--c2:#ec4899">S</span><div class="grow"><b>Steve2000</b><small>Играет · Fabric 1.21.11</small></div><span class="stat-dot"></span><button class="rbtn">Присоединиться</button></div>
-          <div class="row"><span class="ic" style="--c1:#475569;--c2:#1e293b">K</span><div class="grow"><b>KiraBuilder</b><small>Не в сети · был вчера</small></div><span class="stat-dot off"></span><button class="rbtn done">Офлайн</button></div>
-          <p class="ex">Примеры списка друзей для демонстрации</p>
-        </div>
-      </div>
-    </div>
+  <div>
+   <div class="req"><h4>Требования</h4><ul><li>Windows 10 / 11</li><li>4 ГБ оперативной памяти</li><li>Подключение к интернету</li></ul></div>
+   <div class="dlchar" id="dlchar"></div>
   </div>
-</section>
+ </div>
+</div></section>
 
-<!-- ===== СТАТИСТИКА ===== -->
-<section style="padding:20px 0 70px">
-  <div class="container">
-    <div class="stats reveal">
-      <div class="stat"><b data-count="10" data-suffix="+">0</b><span>разделов в одном окне</span></div>
-      <div class="stat"><b data-count="4">0</b><span>вида версий: Vanilla, Fabric, Forge, OptiFine</span></div>
-      <div class="stat"><b data-count="1" data-suffix=" клик">0</b><span>от открытия до игры</span></div>
-      <div class="stat"><b data-count="0" data-suffix=" ₽">0</b><span>за скачивание</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== PREMIUM ===== -->
-<section id="premium">
-  <div class="container">
-    <div class="sec-head">
-      <span class="eyebrow reveal">Luxe Premium</span>
-      <h2 class="reveal d1">Начни бесплатно, расти дальше</h2>
-      <p class="reveal d2">Базовый лаунчер полностью бесплатен. Premium открывает больше возможностей.</p>
-    </div>
-    <div class="plans">
-      <div class="plan reveal">
-        <h3>Luxe Free</h3>
-        <div class="pr">0 ₽ <small>навсегда</small></div>
-        <ul>
-          <li><svg class="i"><use href="#i-check"/></svg>Все версии, Fabric, Forge, OptiFine</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Установка модов</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Скины, друзья и серверы</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Автообновление лаунчера</li>
-        </ul>
-      </div>
-      <div class="plan pro reveal d1">
-        <h3><svg class="i"><use href="#i-crown"/></svg>Luxe Premium</h3>
-        <div class="pr">Больше <small>возможностей</small></div>
-        <ul>
-          <li><svg class="i"><use href="#i-check"/></svg>Всё из Free</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Эксклюзивные плащи и образы</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Дополнительные темы оформления</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Ранний доступ к новым функциям</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== НОВОСТИ ===== -->
-<section id="changelog" style="padding-top:30px">
-  <div class="container">
-    <div class="sec-head">
-      <span class="eyebrow reveal">Что нового</span>
-      <h2 class="reveal d1">Лаунчер постоянно растёт</h2>
-    </div>
-    <div class="tl">
-      <div class="tl-item reveal"><time>16.04.2025</time><h3>Стеклянный интерфейс, аккаунты Luxe и маскот</h3><p>Новый стеклянный стиль: аврора в сайдбаре, градиентные карточки и мягкие блики.</p></div>
-      <div class="tl-item reveal d1"><time>01.04.2025</time><h3>Ровное окно, прогресс загрузок и мод для 26.3</h3><p>Убраны белые рамки и полосы по краям окна при развороте, растягивании и возврате из свёрнутого состояния.</p></div>
-      <div class="tl-item reveal d2"><time>28.03.2025</time><h3>Luxe Visuals и обновление сборок</h3><p>Мод Luxe Visuals в сборке обновлён до свежей сборки — fabric-api не тронут.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== СКАЧАТЬ ===== -->
-<section id="download" style="padding-top:30px">
-  <div class="container">
-    <div class="dl-card reveal">
-      <h2>Готов играть <span class="grad-text">красиво?</span></h2>
-      <p>Скачай Luxe Launcher со страницы релизов на GitHub — бесплатно и за минуту.</p>
-      <a href="https://github.com/gfpmmp-del/luxe-launcher/releases" target="_blank" rel="noopener" class="btn btn-primary btn-lg magnet"><svg class="i"><use href="#i-download"/></svg>Скачать Luxe Launcher</a>
-      <div class="rel" id="rel">
-        <span>Версия: <b id="relVer">4.0.1</b></span>
-        <span id="relDateWrap" style="display:none">Обновлено: <b id="relDate"></b></span>
-        <span id="relDlWrap" style="display:none">Скачиваний: <b id="relDl"></b></span>
-      </div>
-      <div class="reqs">
-        <div><b>Windows 10 / 11</b>Основная платформа</div>
-        <div><b>От 4 ГБ ОЗУ</b>Для комфортной игры</div>
-        <div><b>Интернет</b>Для загрузки версий и модов</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FAQ ===== -->
-<section id="faq" style="padding-top:30px">
-  <div class="container">
-    <div class="sec-head"><span class="eyebrow reveal">FAQ</span><h2 class="reveal d1">Частые вопросы</h2></div>
-    <div class="faq">
-      <div class="fi reveal"><button class="fq" aria-expanded="false">Это бесплатно?<span class="plus">+</span></button><div class="fa"><p>Да, лаунчер можно скачать и использовать бесплатно. Дополнительные возможности доступны в Luxe Premium.</p></div></div>
-      <div class="fi reveal d1"><button class="fq" aria-expanded="false">Где скачать?<span class="plus">+</span></button><div class="fa"><p>Все релизы лежат в разделе Releases на GitHub. Любая кнопка «Скачать» на сайте ведёт именно туда. Выбирай самый свежий релиз.</p></div></div>
-      <div class="fi reveal d2"><button class="fq" aria-expanded="false">Какие версии и загрузчики поддерживаются?<span class="plus">+</span></button><div class="fa"><p>Vanilla-версии, а также Fabric, Forge и OptiFine. Версии отмечены метками: последняя, рекомендуемая, популярная и стабильная.</p></div></div>
-      <div class="fi reveal d3"><button class="fq" aria-expanded="false">Как установить моды?<span class="plus">+</span></button><div class="fa"><p>Открой раздел «Моды», найди нужный и нажми «Установить». Лаунчер сделает остальное.</p></div></div>
-      <div class="fi reveal d4"><button class="fq" aria-expanded="false">Нашёл баг или есть идея?<span class="plus">+</span></button><div class="fa"><p>Создай обращение (Issue) в репозитории на GitHub — все отзывы читаются, и лаунчер улучшается с каждым обновлением.</p></div></div>
-    </div>
-  </div>
-</section>
-
+<section id="faq"><div class="wrap">
+ <div class="sh rv"><span class="tag">FAQ</span><h2>Частые вопросы</h2></div>
+ <div class="faq rv">
+  <details><summary>Лаунчер бесплатный?</summary><p>Да, Luxe Launcher можно скачать и использовать бесплатно.</p></details>
+  <details><summary>Где его скачать?</summary><p>На странице релизов GitHub: нажми любую кнопку «Скачать» на этом сайте и выбери последний релиз.</p></details>
+  <details><summary>Для каких систем он подходит?</summary><p>Сейчас лаунчер сделан для Windows.</p></details>
+  <details><summary>Windows показывает предупреждение при запуске</summary><p>Так бывает с новыми программами без цифровой подписи. Если ты скачал файл со страницы релизов, нажми «Подробнее» → «Выполнить в любом случае».</p></details>
+  <details><summary>Это официальный лаунчер Mojang?</summary><p>Нет. Luxe Launcher — независимый проект и не связан с Mojang или Microsoft.</p></details>
+ </div>
+</div></section>
 </main>
 
-<footer>
-  <div class="container foot">
-    <div>© <span id="year"></span> Luxe Launcher. Не является продуктом Mojang или Microsoft. Minecraft — торговая марка Mojang Synergies AB.</div>
-    <div class="foot-links">
-      <a href="https://github.com/gfpmmp-del/luxe-launcher" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://github.com/gfpmmp-del/luxe-launcher/releases" target="_blank" rel="noopener">Релизы</a>
-    </div>
-  </div>
-</footer>
+<footer><div class="wrap">
+ <div class="ft"><span>© 2025 Luxe Launcher</span><span><a href="https://github.com/gfpmmp-del/luxe-launcher" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/gfpmmp-del/luxe-launcher/releases" target="_blank" rel="noopener">Скачать</a></span></div>
+ <p class="disc">Minecraft — торговая марка Mojang Synergies AB. Luxe Launcher не является продуктом Mojang или Microsoft и не одобрен ими.</p>
+</div></footer>
 
-<div id="toast"><svg class="i"><use href="#i-check"/></svg><span id="toastTxt"></span></div>
+<div id="toast"></div>
 
 <script>
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 
-$('#year').textContent = new Date().getFullYear();
-
-/* шапка, прогресс, перспектива макета */
-const header=$('#header'), bar=$('#bar'), app=$('#app');
-function onScroll(){
-  const y=scrollY, max=document.documentElement.scrollHeight-innerHeight;
-  header.classList.toggle('scrolled',y>30);
-  bar.style.width=(y/max*100)+'%';
-  if(!reduce && innerWidth>760){
-    const p=Math.min(y/520,1);
-    app.style.transform=`rotateX(${16*(1-p)}deg) scale(${.93+.07*p})`;
-  }
+/* ---------- пиксельный персонаж ---------- */
+const SK=[
+{n:'Фиолетовый',d:'Выбран',skin:'#e3b08a',sh:'#c68a63',hair:'#3a2316',hl:'#5c3a25',eye:'#6d28d9',top:'#7c3aed',topS:'#5b21b6',topL:'#c4b5fd',acc:'#ffd27a',gem:'#ec4899',pants:'#2a2656',shoes:'#15112b',cape:'#4c1d95',hs:'short',a:'crown'},
+{n:'Бирюзовый',d:'Плащ Luxe',skin:'#c88e63',sh:'#a96f48',hair:'#1c1410',hl:'#3a2a20',eye:'#0f766e',top:'#14b8a6',topS:'#0f766e',topL:'#99f6e4',acc:'#e6fff8',gem:'#2ee6b6',pants:'#1f3a4d',shoes:'#0f1d2a',cape:'#0d5f59',hs:'short',a:'headband'},
+{n:'Розовый',d:'Без плаща',skin:'#f0c3a0',sh:'#d99f7c',hair:'#d9468f',hl:'#f78fc0',eye:'#be185d',top:'#ec4899',topS:'#be185d',topL:'#fbcfe8',acc:'#fff1f7',gem:'#8b5cf6',pants:'#3b2352',shoes:'#1d1030',hs:'long',a:'ears'},
+{n:'Золотой',d:'С кепкой',skin:'#a97c58',sh:'#8a5f3e',hair:'#2b1a10',hl:'#4a2e1c',eye:'#b45309',top:'#d97706',topS:'#92400e',topL:'#fde68a',acc:'#fff3c4',gem:'#ef4444',pants:'#3a2a1c',shoes:'#1e140c',hs:'short',a:'cap'}
+];
+function ch(p,head){
+ const R=(x,y,w,h,c,o)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"'+(o?' opacity="'+o+'"':'')+'/>';
+ const long=p.hs==='long', mc='#8a3f4a';
+ let cape='',hb='';
+ if(p.cape) cape=R(2,8,12,19,p.cape)+R(2,8,1,19,'#000',.25)+R(13,8,1,19,'#000',.3)+R(5,10,1,17,'#000',.18)+R(10,10,1,17,'#000',.18)+R(2,25,12,2,p.acc,.75)+R(2,26,12,1,'#000',.2);
+ if(long) hb=R(3,1,10,11,p.hair)+R(3,1,1,11,'#000',.2)+R(12,1,1,11,'#000',.28)+R(3,11,10,1,'#000',.25)+R(4,6,1,5,p.hl,.4);
+ const legs=R(4,20,4,12,p.pants)+R(8,20,4,12,p.pants)+R(4,20,1,12,'#fff',.07)+R(7,21,1,11,'#000',.28)+R(8,21,1,11,'#000',.12)+R(11,20,1,12,'#000',.2)+R(5,24,2,1,'#fff',.08)+R(9,24,2,1,'#fff',.08)
+  +R(4,29,4,3,p.shoes)+R(8,29,4,3,p.shoes)+R(4,29,4,1,'#fff',.14)+R(8,29,4,1,'#fff',.14)+R(4,31,4,1,'#000',.4)+R(8,31,4,1,'#000',.4);
+ const body=R(4,8,8,12,p.top)+R(4,8,1,12,p.topL,.35)+R(11,8,1,12,p.topS,.65)+R(4,19,8,1,p.topS,.8)+R(4,8,8,1,p.topL,.4)
+  +R(6,8,4,1,p.sh)+R(7,9,2,1,p.skin)+R(6,9,1,1,p.topL,.7)+R(9,9,1,1,p.topL,.7)
+  +R(7,11,2,1,p.acc)+R(6,12,4,2,p.acc)+R(7,14,2,1,p.acc)+R(7,12,1,1,'#fff',.75)+R(8,13,1,1,p.gem)
+  +R(4,16,8,2,'#1b1530')+R(4,16,8,1,'#fff',.1)+R(7,16,2,2,p.acc)+R(8,17,1,1,'#000',.35)+R(4,18,8,1,p.topS,.5);
+ const armL=R(0,8,4,6,p.top)+R(0,8,1,6,p.topL,.35)+R(3,8,1,6,p.topS,.5)+R(0,8,4,1,p.topL,.4)+R(0,13,4,1,p.acc,.9)+R(0,14,4,6,p.skin)+R(0,14,1,6,p.sh,.35)+R(3,14,1,6,p.sh,.2)+R(0,19,4,1,p.sh,.6);
+ const armR=R(12,8,4,6,p.top)+R(12,8,1,6,p.topL,.25)+R(15,8,1,6,p.topS,.7)+R(12,8,4,1,p.topL,.4)+R(12,13,4,1,p.acc,.9)+R(12,14,4,6,p.skin)+R(15,14,1,6,p.sh,.55)+R(12,14,1,6,p.sh,.2)+R(12,19,4,1,p.sh,.6);
+ let hd=R(4,0,8,8,p.skin)+R(11,0,1,8,p.sh,.35)+R(4,7,8,1,p.sh,.45)
+  +R(5,3,2,1,p.hair)+R(9,3,2,1,p.hair)
+  +'<g class="eyes">'+R(5,4,1,2,'#fff')+R(6,4,1,2,p.eye)+R(6,5,1,1,'#0b0618')+R(9,4,1,2,p.eye)+R(9,5,1,1,'#0b0618')+R(10,4,1,2,'#fff')+'</g>'
+  +R(7,5,2,1,p.sh,.9)+R(5,6,1,1,'#ff7a9c',.55)+R(10,6,1,1,'#ff7a9c',.55)+R(6,6,1,1,mc)+R(9,6,1,1,mc)+R(7,7,2,1,mc);
+ const sl=long?5:3;
+ let hf=R(4,0,8,2,p.hair)+R(6,0,3,1,p.hl)+R(9,1,2,1,p.hl,.5)+R(4,2,3,1,p.hair)+R(9,2,3,1,p.hair)+R(7,2,1,1,p.hair)+R(4,2,1,sl,p.hair)+R(11,2,1,sl,p.hair)+R(4,1,8,1,'#000',.08);
+ let ac='';
+ if(p.a==='crown') ac=R(4,-1,8,2,p.acc)+R(4,-2,1,1,p.acc)+R(7,-2,2,1,p.acc)+R(11,-2,1,1,p.acc)+R(7,-1,2,1,p.gem)+R(4,0,8,1,'#000',.15)+R(5,-1,1,1,'#fff',.55);
+ if(p.a==='headband') ac=R(4,2,8,1,p.acc)+R(4,2,8,1,'#000',.08)+R(9,2,2,1,p.gem)+R(5,2,1,1,'#fff',.5);
+ if(p.a==='ears') ac=R(4,-2,1,1,p.hair)+R(4,-1,2,1,p.hair)+R(5,-1,1,1,'#ff9ec4')+R(11,-2,1,1,p.hair)+R(10,-1,2,1,p.hair)+R(10,-1,1,1,'#ff9ec4')+R(4,-1,1,1,p.hl,.4);
+ if(p.a==='cap') ac=R(4,-2,8,3,p.topS)+R(4,-2,8,1,p.top)+R(3,1,10,1,p.top)+R(3,1,10,1,'#000',.15)+R(7,-1,2,1,p.acc)+R(5,-2,1,1,'#fff',.35);
+ if(head) return '<svg class="pc" viewBox="2 -3 12 14" shape-rendering="crispEdges">'+hb+hd+hf+ac+'</svg>';
+ return '<svg class="pc" viewBox="0 -3 16 36" shape-rendering="crispEdges"><ellipse cx="8" cy="32.3" rx="6.5" ry="1.1" fill="#000" opacity=".35"/><g class="fig">'+cape+hb+legs+body+'<g class="arm-l">'+armL+'</g><g class="arm-r">'+armR+'</g>'+hd+hf+ac+'</g></svg>';
 }
-addEventListener('scroll',onScroll,{passive:true}); onScroll();
-
-/* мобильное меню */
-$('#burger').onclick=()=>document.body.classList.toggle('menu-open');
-$$('#mmenu a').forEach(a=>a.onclick=()=>document.body.classList.remove('menu-open'));
-
-/* появление */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
-$$('.reveal').forEach(el=>io.observe(el));
-
-/* счётчики */
-const cio=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;
-  const el=e.target,t=+el.dataset.count,suf=el.dataset.suffix||'',s=performance.now();
-  (function tick(n){const p=Math.min((n-s)/1500,1);el.textContent=Math.round(t*(1-Math.pow(1-p,4)))+suf;if(p<1)requestAnimationFrame(tick)})(s);
-  cio.unobserve(el);
-}),{threshold:.6});
-$$('[data-count]').forEach(el=>cio.observe(el));
-
-/* бегущая строка */
-const items=[['i-box','Vanilla'],['i-puzzle','Fabric'],['i-cog','Forge'],['i-bolt','OptiFine'],['i-puzzle','Моды'],['i-shirt','Скины'],['i-crown','Плащи'],['i-users','Друзья'],['i-server','Сервера'],['i-eye','Luxe Visuals'],['i-refresh','Автообновление'],['i-search','Умный поиск']];
-const html=items.map(([i,t])=>`<span><svg class="i"><use href="#${i}"/></svg>${t}</span>`).join('');
-$('#track').innerHTML=html+html;
-
-/* тост */
-let tt; function toast(m){$('#toastTxt').textContent=m;$('#toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('show'),2600)}
-
-/* макет: запуск игры */
-let busy=false, ver='26.3';
-const playBtn=$('#playBtn'), playTxt=$('#playTxt'), prog=$('#prog'), pbar=$('#progBar'), pinfo=$('#progInfo'), ptitle=$('#progTitle');
-function launch(){
-  if(busy)return; busy=true; playBtn.disabled=true;
-  playTxt.textContent='Загрузка…'; ptitle.textContent=`Загрузка Minecraft ${ver}…`;
-  prog.classList.add('show');
-  const dur=3600, s=performance.now();
-  (function step(n){
-    const p=Math.min((n-s)/dur,1), e=1-Math.pow(1-p,2.2);
-    pbar.style.width=(e*100)+'%';
-    pinfo.textContent=Math.round(e*100)+'% · '+(8+Math.round(Math.sin(p*9)*3+4))+' МБ/с';
-    if(p<1)return requestAnimationFrame(step);
-    ptitle.textContent=`Запуск Minecraft ${ver}…`; pinfo.textContent='готово'; playTxt.textContent='Запуск…';
-    setTimeout(()=>{
-      toast(`Minecraft ${ver} запущен. Приятной игры!`);
-      prog.classList.remove('show'); pbar.style.width='0';
-      playTxt.textContent='Играть'; playBtn.disabled=false; busy=false;
-    },1300);
-  })(s);
+let curSkin=0;
+function paintSkin(){
+ $('#bannerChar').innerHTML=ch(SK[curSkin]);
+ $('#sideHead').innerHTML=ch(SK[curSkin],true);
+ $('#dlchar').innerHTML='<div class="dlchar" style="height:150px">'+ch(SK[curSkin])+'</div>';
 }
-playBtn.onclick=launch;
-$$('#cards .vc').forEach(c=>{
-  c.onclick=()=>{
-    if(busy)return;
-    $$('#cards .vc').forEach(x=>x.classList.remove('sel')); c.classList.add('sel');
-    ver=c.dataset.v; $('#selVer').textContent=ver;
-  };
-  $('.vc-btn',c).onclick=e=>{e.stopPropagation();c.click();launch()};
-});
-$$('#chips .chip').forEach(c=>c.onclick=()=>{$$('#chips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on')});
+paintSkin();
+$('#dlchar').firstChild.classList.add('dlchar');
 
-/* вкладки */
-$$('#tabs .tab').forEach(t=>t.onclick=()=>{
-  $$('#tabs .tab').forEach(x=>x.classList.remove('on')); t.classList.add('on');
-  $$('.panel').forEach(p=>p.classList.toggle('on',p.dataset.panel===t.dataset.tab));
-});
-/* установка модов */
-$$('[data-panel="mods"] .rbtn').forEach(b=>b.onclick=()=>{
-  if(b.classList.contains('done'))return;
-  b.textContent='Установка…';
-  setTimeout(()=>{b.textContent='✓ Установлено';b.classList.add('done');toast(`Мод «${b.parentElement.querySelector('b').textContent}» установлен`)},900);
-});
-/* скины */
-$$('#skins .skin').forEach(s=>s.onclick=()=>{
-  const old=$('#skins .skin.on'); if(old){old.classList.remove('on')}
-  s.classList.add('on'); toast(`Скин «${$('b',s).textContent}» выбран`);
-});
-/* кнопки серверов и друзей */
-$$('[data-panel="servers"] .rbtn:not(.done), [data-panel="friends"] .rbtn:not(.done)').forEach(b=>b.onclick=()=>toast('В настоящем лаунчере это работает по-настоящему 😉'));
+/* ---------- toast ---------- */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200)}
 
-/* FAQ */
-$$('.fi').forEach(it=>{
-  const q=$('.fq',it), a=$('.fa',it);
-  q.onclick=()=>{
-    const o=it.classList.contains('open');
-    $$('.fi.open').forEach(i=>{i.classList.remove('open');$('.fa',i).style.maxHeight=0;$('.fq',i).setAttribute('aria-expanded','false')});
-    if(!o){it.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';q.setAttribute('aria-expanded','true')}
-  };
+/* ---------- демо-вкладки ---------- */
+const MODS=[['J','JourneyMap','Мини-карта и метки','#22c55e','#15803d'],['O','OptiFine','Шейдеры и больше FPS','#f59e0b','#b45309'],['E','JEI','Рецепты предметов','#3b82f6','#1d4ed8'],['B','Better Minecraft','Большая сборка улучшений','#ec4899','#9d174d'],['T','Tinkers Construct','Свои инструменты','#a855f7','#6b21a8']];
+$('#p1').innerHTML=MODS.map(m=>'<div class="row"><i class="ico" style="--a:'+m[3]+';--b:'+m[4]+'">'+m[0]+'</i><div class="i"><b>'+m[1]+'</b><small>'+m[2]+'</small></div><button class="btn pr sm inst">Установить</button></div>').join('');
+$$('.inst').forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;b.textContent='Установка…';setTimeout(()=>{b.textContent='Установлено ✓';b.className='btn sm ok inst';toast('Мод установлен (демо)')},900)});
+
+$('#skinGrid').innerHTML=SK.map((s,i)=>'<button class="skin'+(i===0?' on':'')+'" data-i="'+i+'">'+ch(s)+'<b>'+s.n+'</b><small>'+(i===0?'Выбран':s.d)+'</small></button>').join('');
+$$('.skin').forEach(c=>c.onclick=()=>{
+ curSkin=+c.dataset.i;
+ $$('.skin').forEach((x,i)=>{x.classList.toggle('on',x===c);$('small',x).textContent=x===c?'Выбран':SK[i].d});
+ paintSkin();$('#dlchar').firstChild.classList.add('dlchar');
+ toast('Образ «'+SK[curSkin].n+'» выбран');
 });
 
-/* свечение за курсором, подсветка карточек, магнитные кнопки */
-const glow=$('#glow');
-addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true});
+const SRV=[['Luxe Survival','Выживание · 26.3','128 / 200','24 мс'],['SkyBlock Hub','SkyBlock · 26.2','76 / 150','31 мс'],['Creative World','Творчество · 26.1.2','54 / 100','18 мс']];
+$('#p3').innerHTML=SRV.map((s,i)=>'<div class="row"><i class="ico" style="--a:#8b5cf6;--b:#2ee6b6">'+s[0][0]+'</i><div class="i"><b>'+s[0]+'</b><small>'+s[1]+' · онлайн '+s[2]+'</small></div><span class="ping">'+s[3]+'</span><button class="btn pr sm srv" style="margin-left:14px">Играть</button></div>').join('')+'<p class="hint">Названия серверов — примеры</p>';
+$$('.srv').forEach(b=>b.onclick=()=>toast('Демо: в лаунчере здесь начнётся подключение'));
+
+const FR=[['Alex_Pro','в сети',0,1],['PixelFox','в сети',2,1],['NoobMaster','играет 26.2',1,1],['CreeperKing','не в сети',3,0]];
+$('#p4').innerHTML=FR.map(f=>'<div class="row"><span class="fr">'+ch(SK[f[2]],true)+'</span><div class="i"><b>'+f[0]+'</b><small>'+f[1]+'</small></div><span class="dot'+(f[3]?' on':'')+'"></span>'+(f[3]?'<button class="btn gh sm inv">Позвать</button>':'')+'</div>').join('')+'<p class="hint">Имена друзей — примеры</p>';
+$$('.inv').forEach(b=>b.onclick=()=>{b.textContent='Отправлено ✓';toast('Приглашение отправлено (демо)')});
+
+$$('.tab').forEach(t=>t.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===t));$$('.panel').forEach(p=>p.classList.toggle('on',p.id===t.dataset.t))});
+
+/* ---------- мокап ---------- */
+$$('.vc').forEach(c=>c.onclick=()=>{$$('.vc').forEach(x=>x.classList.toggle('on',x===c));$('#vsel').textContent='Версия '+c.dataset.v+' ▾'});
+$$('.chip').forEach(c=>c.onclick=()=>{$$('.chip').forEach(x=>x.classList.toggle('on',x===c))});
+let busy=false;
+$('#play').onclick=()=>{
+ if(busy)return;busy=true;const pr=$('#prog'),bar=$('i',pr),lb=$('span',pr),pl=$('#play');
+ pr.classList.add('on');pl.textContent='Загрузка…';let p=0;
+ const iv=setInterval(()=>{p+=Math.random()*6+2;if(p>=100){p=100;clearInterval(iv);pl.textContent='▶ Играть';busy=false;toast('Демо: так выглядит запуск. Скачай лаунчер, чтобы играть по-настоящему!');setTimeout(()=>pr.classList.remove('on'),1200)}
+  bar.style.width=p+'%';lb.textContent=Math.floor(p)+'% · '+(8+Math.random()*10).toFixed(1)+' МБ/с'},120);
+};
+
+/* ---------- наклон окна ---------- */
+const app=$('#app');let mx=0,my=0;
+function tilt(){const t=Math.min(1,scrollY/420);app.style.transform='perspective(1400px) rotateX('+((9-9*t)+my*(1-t))+'deg) rotateY('+(mx*(1-t))+'deg)'}
+$('#stage').addEventListener('mousemove',e=>{const r=app.getBoundingClientRect();mx=((e.clientX-r.left)/r.width-.5)*6;my=-((e.clientY-r.top)/r.height-.5)*5;tilt()});
+$('#stage').addEventListener('mouseleave',()=>{mx=my=0;tilt()});
+tilt();
+
+/* ---------- скролл, курсор, меню ---------- */
+addEventListener('scroll',()=>{
+ const h=document.documentElement;$('#bar').style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%';
+ $('#hdr').classList.toggle('sc',scrollY>20);tilt();
+},{passive:true});
+addEventListener('mousemove',e=>{const g=$('#glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+$('#burger').onclick=()=>$('#nav').classList.toggle('open');
+$$('#nav a').forEach(a=>a.onclick=()=>$('#nav').classList.remove('open'));
 $$('.bc').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
-if(!reduce) $$('.magnet').forEach(b=>{
-  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28-3}px)`});
-  b.addEventListener('mouseleave',()=>b.style.transform='');
-});
+$$('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.2)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'});b.addEventListener('mouseleave',()=>b.style.transform='')});
 
-/* свежая версия с GitHub (если релиз опубликован) */
-fetch('https://api.github.com/repos/gfpmmp-del/luxe-launcher/releases/latest')
- .then(r=>r.ok?r.json():Promise.reject())
- .then(d=>{
-   const v=(d.tag_name||'').replace(/^v/i,''); if(v){$('#relVer').textContent=v;$('#verBadge').textContent=v}
-   if(d.published_at){$('#relDate').textContent=new Date(d.published_at).toLocaleDateString('ru-RU');$('#relDateWrap').style.display=''}
-   const dl=(d.assets||[]).reduce((s,a)=>s+(a.download_count||0),0);
-   if(dl>0){$('#relDl').textContent=dl.toLocaleString('ru-RU');$('#relDlWrap').style.display=''}
- }).catch(()=>{});
+/* ---------- появление и счётчики ---------- */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+$$('.rv').forEach(e=>io?io.observe(e):e.classList.add('in'));
+const co='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const n=+e.target.dataset.n;let c=0;const s=performance.now();
+ (function f(t){const k=Math.min(1,(t-s)/1200);e.target.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(s)})):null;
+$$('[data-n]').forEach(e=>co?co.observe(e):e.textContent=e.dataset.n);
 
-/* частицы */
-const cv=$('#bg-canvas'),ctx=cv.getContext('2d');let W,H,parts=[];
-function resize(){
-  W=cv.width=innerWidth;H=cv.height=innerHeight;
-  parts=Array.from({length:Math.min(70,Math.floor(W*H/24000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,vx:(Math.random()-.5)*.25,vy:-Math.random()*.35-.08,a:Math.random()*.6+.2,c:Math.random()>.55?'46,230,182':'196,181,253'}));
-}
-resize();addEventListener('resize',resize);
-if(!reduce)(function loop(){
-  ctx.clearRect(0,0,W,H);
-  for(const p of parts){
-    p.x+=p.vx;p.y+=p.vy;
-    if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
-    if(p.x<-5)p.x=W+5;if(p.x>W+5)p.x=-5;
-    ctx.beginPath();ctx.fillStyle=`rgba(${p.c},${p.a})`;ctx.shadowBlur=12;ctx.shadowColor=`rgba(${p.c},.8)`;
-    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
-  }
-  requestAnimationFrame(loop);
+/* ---------- частицы ---------- */
+(function(){
+ const c=$('#bg'),x=c.getContext('2d');let w,h,P=[];
+ function rs(){w=c.width=innerWidth;h=c.height=innerHeight;P=Array.from({length:Math.min(70,Math.floor(w/22))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.6+.4}))}
+ rs();addEventListener('resize',rs);
+ (function loop(){x.clearRect(0,0,w,h);
+  P.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+   x.fillStyle='rgba(196,181,253,.55)';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();
+   for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){x.strokeStyle='rgba(139,92,246,'+(.16*(1-d/120))+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});
+  requestAnimationFrame(loop)})();
 })();
+
+/* ---------- данные релиза с GitHub ---------- */
+fetch('https://api.github.com/repos/gfpmmp-del/luxe-launcher/releases/latest').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+ const v=(d.tag_name||'').replace(/^v/i,'');if(v)$$('.rv-ver').forEach(e=>e.textContent=v);
+ if(d.published_at){const p=$('#pDate');p.textContent='Релиз '+new Date(d.published_at).toLocaleDateString('ru-RU');p.style.display=''}
+ const n=(d.assets||[]).reduce((s,a)=>s+(a.download_count||0),0);
+ if(n>0){const p=$('#pDl');p.textContent='Скачиваний: '+n;p.style.display=''}
+}).catch(()=>{});
 </script>
 </body>
 </html>
-```
